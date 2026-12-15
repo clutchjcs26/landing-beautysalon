@@ -1,528 +1,443 @@
-const I18N = {
+const CURRENCIES = {
+    AOA: { rate: 1, fmt: (v) => `${Math.round(v).toLocaleString("pt-PT")} Kz` },
+    USD: { rate: 1 / 920, fmt: (v) => `US$ ${Math.max(1, Math.round(v)).toLocaleString("en-US")}` },
+    EUR: { rate: 1 / 1000, fmt: (v) => `€ ${Math.max(1, Math.round(v)).toLocaleString("pt-PT")}` },
+    BRL: { rate: 1 / 160, fmt: (v) => `R$ ${Math.max(5, Math.round(v)).toLocaleString("pt-BR")}` },
+};
+
+const TRANSLATIONS = {
     pt: {
-        pageTitle: "Lumière Estúdio | Salão de Beleza Editorial em Luanda",
-        "brand.sub": "Estúdio · Miramar",
-        "nav.treatments": "Tratamentos",
-        "nav.team": "Especialistas",
-        "nav.lookbook": "Lookbook",
+        pageTitle: "Lumière Estúdio — Beleza Editorial · Luanda",
+        "brand.sub": "Atelier de Beleza · Luanda",
+        "nav.menu": "Tratamentos",
+        "nav.team": "Artistas",
+        "nav.studio": "O Atelier",
         "nav.book": "Reservar",
-        "header.cta": "Reservar",
-        "drawer.treatments": "Tratamentos & Preços",
-        "drawer.book": "Reservar Horário",
-        "hero.pill": "Miramar, Luanda · Terça a Domingo, 08h30 – 19h30",
-        "hero.title": "Beleza natural elevada a <em>ritual de luxo.</em>",
-        "hero.lead": "Um estúdio editorial dedicado ao cuidado capilar, maquilhagem luminosa e unhas de longa duração em Luanda. Monta o teu pacote em Kz e confirma a hora direto no WhatsApp.",
-        "hero.ctaPrimary": "Agendar no WhatsApp",
-        "hero.ctaSecondary": "Explorar menu",
-        "hero.m1": "Clientes em Luanda",
-        "hero.m2": "Serviços desde",
-        "hero.m3": "Atendimento exclusivo",
-        "stage.add": "Adicionar",
+        "header.cta": "Reservar ↗",
+        "header.ctaMobile": "Reservar no WhatsApp",
+        "hero.status": "Alvalade & Talatona · Ter–Sáb 08h30–20h",
+        "hero.title": '<span class="mask-line"><span class="mask-inner">Beleza editorial,</span></span><span class="mask-line"><span class="mask-inner"><em>leveza em cada</em></span></span><span class="mask-line"><span class="mask-inner">ritual de cuidado.</span></span>',
+        "hero.lead": "Cabelo sedoso, maquilhagem luminosa e nail bar de precisão num atelier pensado como uma pausa de luxo — com pacote VIP calculado ao segundo no WhatsApp.",
+        "hero.ctaPrimary": "Reservar Experiência",
+        "hero.ctaSecondary": "Explorar Carta",
+        "hero.scroll": "Scroll para explorar",
+        "stage.add": "Adicionar à reserva",
         "stage.t0": "Cabelo",
         "stage.t1": "Make",
-        "stage.t2": "Unhas",
+        "stage.t2": "Nail Bar",
         "stage.t3": "Spa Capilar",
-        "ribbon.r1": "Produtos internacionais certificados",
-        "ribbon.r2": "Espaço privado para noivas e eventos",
-        "ribbon.r3": "Pontualidade e higiene rigorosa",
-        "ribbon.r4": "Multicaixa, TPA & Transferência",
-        "menu.eyebrow": "Menu de beleza",
-        "menu.title": "Escolhe os teus <em>tratamentos.</em>",
-        "menu.sub": "Seleciona um ou vários serviços para calcular o valor na hora e enviar a reserva pronta pelo WhatsApp.",
-        "filter.all": "Todos",
-        "filter.hair": "Cabelo",
-        "filter.make": "Maquilhagem",
-        "filter.nails": "Unhas",
-        "filter.spa": "Spa & Pacotes",
-        "team.eyebrow": "Equipa de artistas",
-        "team.title": "Mãos que entendem o <em>teu estilo.</em>",
-        "team.sub": "Especialistas dedicadas a realçar a beleza natural com técnicas atualizadas e atendimento acolhedor.",
-        "team.s1Role": "Diretora Criativa · Cabelo",
-        "team.s1Desc": "Especialista em tratamentos de reconstrução, aplicação de laces e penteados para eventos.",
-        "team.s1Cta": "Reservar com Inês →",
-        "team.s2Role": "Makeup Artist",
-        "team.s2Desc": "Pele luminosa de alta duração, noivas, galas e maquilhagem soft glam para pele negra e morena.",
-        "team.s2Cta": "Reservar com Carla →",
-        "team.s3Role": "Nail Designer & Spa",
-        "team.s3Desc": "Alongamento em gel fino, nail art minimalista e pedicure spa relaxante.",
-        "team.s3Cta": "Reservar com Mónica →",
-        "look.eyebrow": "Lookbook & Ambiente",
-        "look.title": "Cada detalhe pensado para <em>te fazer relaxar.</em>",
-        "look.sub": "Luz natural, chá aromático e acabamentos de revista no coração do Miramar.",
-        "look.c1": "Estúdio Miramar",
-        "look.c2": "Brilho & Nutrição",
-        "look.c3": "Nail Bar Editorial",
-        "book.eyebrow": "Marcação VIP",
-        "book.title": "Reserva o teu momento <em>em segundos.</em>",
-        "book.lead": "Revê os tratamentos escolhidos, indica o melhor dia e horário e envia diretamente para o nosso WhatsApp.",
-        "book.selectedTitle": "Tratamentos selecionados",
-        "book.clear": "Limpar",
-        "book.duration": "Duração média",
-        "book.total": "Total estimado",
-        "book.hours": "Terça a Domingo: 08h30 – 19h30",
-        "form.name": "O teu nome",
-        "form.namePh": "Ex.: Ana Paula",
-        "form.specialist": "Especialista",
-        "form.anySpec": "Primeira disponível",
-        "form.day": "Dia desejado",
-        "form.d0": "Hoje",
-        "form.d1": "Amanhã",
-        "form.d2": "Sexta-feira",
-        "form.d3": "Sábado",
-        "form.d4": "Domingo",
-        "form.time": "Horário preferido",
-        "form.notes": "Notas ou ocasião (opcional)",
-        "form.notesPh": "Ex.: Casamento ao sábado, prefiro tons neutros...",
+        "marquee.text": "<span>HAUTE COIFFURE &amp; GLOSS</span><i>✦</i><span>MAQUILHAGEM EDITORIAL</span><i>✦</i><span>NAIL BAR ESCULTURAL</span><i>✦</i><span>NOIVAS &amp; EVENTOS VIP</span><i>✦</i>",
+        "menu.eyebrow": "Carta de Beleza · Monte o seu Pacote",
+        "menu.title": "Combina os teus rituais,<br><em>o valor atualiza na hora.</em>",
+        "menu.lead": "Seleciona um ou vários cuidados para compor a tua sessão VIP e enviar tudo pronto no WhatsApp.",
+        "summary.selected": "A tua seleção",
+        "summary.total": "Total estimado",
+        "summary.cta": "Confirmar Reserva →",
+        "manifesto.lines": '<span>LUZ NATURAL.</span><span class="serif-line">Toque de seda.</span><span>CONFIANÇA RADIANTE.</span>',
+        "team.eyebrow": "Direção Artística",
+        "team.title": "Conhece as <em>nossas especialistas.</em>",
+        "team.lead": "Toca na tua artista preferida para a associar imediatamente à tua reserva.",
+        "studio.eyebrow": "O Atelier · Alvalade",
+        "studio.title": "Um refúgio calmo,<br><em>feito para o teu tempo.</em>",
+        "studio.p1": "Chá botânico de boas-vindas, cosmética europeia selecionada e cabines privadas para noivas e eventos. Atendimento 100% com hora marcada.",
+        "studio.m1": "Satisfação VIP",
+        "studio.m2": "Noivas & galas",
+        "studio.m3": "Hora marcada",
+        "book.eyebrow": "Reserva Personalizada · WhatsApp",
+        "book.title": "O teu momento Lumière <em>a um clique.</em>",
+        "book.lead": "O teu pacote e valor estimado já estão prontos. Indica data e preferência para confirmar imediatamente no WhatsApp.",
+        "ticket.label": "O TEU PACOTE",
+        "form.kicker": "CONCIERGE DE BELEZA",
+        "form.heading": "Finalizar reserva",
+        "form.nameLabel": "O teu nome",
+        "form.namePlaceholder": "Ex.: Beatriz Fernandes",
+        "form.artistLabel": "Especialista",
+        "form.anyArtist": "Primeira disponível",
+        "form.dayLabel": "Dia preferido",
+        "form.today": "Hoje",
+        "form.tomorrow": "Amanhã",
+        "form.friday": "Sexta-feira",
+        "form.saturday": "Sábado",
+        "form.timeLabel": "Horário",
         "form.submit": "Confirmar Reserva no WhatsApp",
-        "footer.by": "Demo criada por",
-        btnAdd: "+ Adicionar",
-        btnAdded: "✓ Adicionado",
-        emptyList: "Nenhum tratamento selecionado ainda.",
-        errName: "Indica o teu nome para enviarmos o pedido de reserva.",
-        okWa: "A abrir o WhatsApp com a tua reserva pronta...",
-        waIntro: "Olá Lumière Estúdio! Gostaria de agendar uma visita:",
-        waClient: "Cliente",
-        waSpec: "Especialista",
-        waWhen: "Dia / Hora",
-        waAt: "às",
-        waList: "Tratamentos:",
-        waTbd: "• Aconselhamento no estúdio",
+        "footer.credit": 'Demo interativa por <a href="https://clutchjcs26.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Clutch.jcs Solutions</a>',
+        itemSingular: "tratamento",
+        itemPlural: "tratamentos",
+        toastAdded: "adicionado ao teu pacote",
+        toastArtist: "associada à tua reserva",
+        errName: "Indica o teu nome para confirmar a reserva.",
+        errEmpty: "Seleciona pelo menos 1 tratamento na carta acima.",
+        okWa: "A abrir o WhatsApp com o teu pacote pronto...",
+        waHead: "Olá Lumière Estúdio! Gostaria de confirmar esta reserva:",
+        waName: "Cliente",
+        waArtist: "Especialista",
+        waWhen: "Horário",
+        waItems: "Tratamentos",
         waTotal: "Total estimado",
-        waNotes: "Notas",
     },
     en: {
-        pageTitle: "Lumière Studio | Editorial Beauty Salon in Luanda",
-        "brand.sub": "Studio · Miramar",
-        "nav.treatments": "Treatments",
-        "nav.team": "Specialists",
-        "nav.lookbook": "Lookbook",
-        "nav.book": "Book",
-        "header.cta": "Book",
-        "drawer.treatments": "Treatments & Prices",
-        "drawer.book": "Book Appointment",
-        "hero.pill": "Miramar, Luanda · Tue to Sun, 08:30 – 19:30",
-        "hero.title": "Natural beauty elevated to a <em>luxury ritual.</em>",
-        "hero.lead": "An editorial beauty studio dedicated to haircare, luminous makeup, and long-lasting gel nails in Luanda. Build your custom package in Kz and confirm directly on WhatsApp.",
-        "hero.ctaPrimary": "Book on WhatsApp",
-        "hero.ctaSecondary": "Explore menu",
-        "hero.m1": "Luanda clients",
-        "hero.m2": "Services from",
-        "hero.m3": "Private care",
-        "stage.add": "Add",
+        pageTitle: "Lumière Studio — Editorial Beauty Atelier · Luanda",
+        "brand.sub": "Beauty Atelier · Luanda",
+        "nav.menu": "Treatments",
+        "nav.team": "Artists",
+        "nav.studio": "The Atelier",
+        "nav.book": "Reserve",
+        "header.cta": "Reserve ↗",
+        "header.ctaMobile": "Reserve on WhatsApp",
+        "hero.status": "Alvalade & Talatona · Tue–Sat 08:30–20:00",
+        "hero.title": '<span class="mask-line"><span class="mask-inner">Editorial beauty,</span></span><span class="mask-line"><span class="mask-inner"><em>silk lightness in</em></span></span><span class="mask-line"><span class="mask-inner">every beauty ritual.</span></span>',
+        "hero.lead": "Luminous blowouts, editorial makeup, and sculpted gel nails inside a calm luxury sanctuary — with instant VIP package pricing on WhatsApp.",
+        "hero.ctaPrimary": "Reserve Experience",
+        "hero.ctaSecondary": "Explore Menu",
+        "hero.scroll": "Scroll to explore",
+        "stage.add": "Add to booking",
         "stage.t0": "Hair",
         "stage.t1": "Makeup",
-        "stage.t2": "Nails",
+        "stage.t2": "Nail Bar",
         "stage.t3": "Hair Spa",
-        "ribbon.r1": "Certified international products",
-        "ribbon.r2": "Private bridal & event suite",
-        "ribbon.r3": "Punctual, spotless care",
-        "ribbon.r4": "Multicaixa card & Bank Transfer",
-        "menu.eyebrow": "Beauty menu",
-        "menu.title": "Curate your <em>treatments.</em>",
-        "menu.sub": "Select one or more services to calculate your live total and send a ready-made reservation on WhatsApp.",
-        "filter.all": "All",
-        "filter.hair": "Hair",
-        "filter.make": "Makeup",
-        "filter.nails": "Nails",
-        "filter.spa": "Spa & Packages",
-        "team.eyebrow": "Beauty artists",
-        "team.title": "Hands that understand <em>your style.</em>",
-        "team.sub": "Dedicated specialists enhancing natural beauty with modern techniques and serene hospitality.",
-        "team.s1Role": "Creative Director · Hair",
-        "team.s1Desc": "Specialist in hair restoration rituals, seamless lace installs, and event styling.",
-        "team.s1Cta": "Book with Inês →",
-        "team.s2Role": "Makeup Artist",
-        "team.s2Desc": "Long-wear radiant skin, bridal, galas, and soft glam tailored to deep and warm skin tones.",
-        "team.s2Cta": "Book with Carla →",
-        "team.s3Role": "Nail Designer & Spa",
-        "team.s3Desc": "Refined gel extensions, minimalist nail art, and relaxing botanical spa pedicures.",
-        "team.s3Cta": "Book with Mónica →",
-        "look.eyebrow": "Lookbook & Space",
-        "look.title": "Every detail designed to <em>help you unwind.</em>",
-        "look.sub": "Natural daylight, herbal tea, and magazine-worthy finishes in the heart of Miramar.",
-        "look.c1": "Miramar Studio",
-        "look.c2": "Gloss & Nutrition",
-        "look.c3": "Editorial Nail Bar",
-        "book.eyebrow": "VIP Booking",
-        "book.title": "Reserve your moment <em>in seconds.</em>",
-        "book.lead": "Review your selected treatments, choose your preferred day and time, and confirm straight on WhatsApp.",
-        "book.selectedTitle": "Selected treatments",
-        "book.clear": "Clear",
-        "book.duration": "Estimated duration",
-        "book.total": "Estimated total",
-        "book.hours": "Tue to Sun: 08:30 – 19:30",
-        "form.name": "Your name",
-        "form.namePh": "e.g., Ana Paula",
-        "form.specialist": "Specialist",
-        "form.anySpec": "First available",
-        "form.day": "Preferred day",
-        "form.d0": "Today",
-        "form.d1": "Tomorrow",
-        "form.d2": "Friday",
-        "form.d3": "Saturday",
-        "form.d4": "Sunday",
-        "form.time": "Preferred time",
-        "form.notes": "Notes or occasion (optional)",
-        "form.notesPh": "e.g., Saturday wedding, neutral tones...",
-        "form.submit": "Confirm Booking on WhatsApp",
-        "footer.by": "Demo created by",
-        btnAdd: "+ Add",
-        btnAdded: "✓ Added",
-        emptyList: "No treatments selected yet.",
-        errName: "Please enter your name to send your booking request.",
-        okWa: "Opening WhatsApp with your reservation ready...",
-        waIntro: "Hi Lumière Studio! I would like to book an appointment:",
-        waClient: "Client",
-        waSpec: "Specialist",
-        waWhen: "Day / Time",
-        waAt: "at",
-        waList: "Treatments:",
-        waTbd: "• Consultation at the studio",
+        "marquee.text": "<span>HAUTE COIFFURE &amp; GLOSS</span><i>✦</i><span>EDITORIAL MAKEUP</span><i>✦</i><span>SCULPTURAL NAIL BAR</span><i>✦</i><span>BRIDAL &amp; VIP GALAS</span><i>✦</i>",
+        "menu.eyebrow": "Beauty Menu · Custom Package Builder",
+        "menu.title": "Combine your rituals,<br><em>see the total live.</em>",
+        "menu.lead": "Select one or more treatments to build your bespoke VIP session and send it directly on WhatsApp.",
+        "summary.selected": "Your selection",
+        "summary.total": "Estimated total",
+        "summary.cta": "Confirm Reservation →",
+        "manifesto.lines": '<span>NATURAL LIGHT.</span><span class="serif-line">Silk touch.</span><span>RADIANT CONFIDENCE.</span>',
+        "team.eyebrow": "Artistic Direction",
+        "team.title": "Meet our <em>resident specialists.</em>",
+        "team.lead": "Tap your preferred artist below to pre-select them for your visit.",
+        "studio.eyebrow": "The Atelier · Alvalade",
+        "studio.title": "A calm sanctuary,<br><em>crafted for your time.</em>",
+        "studio.p1": "Botanical welcome tea, curated European formulas, and private bridal suites. Exclusively by appointment so your session stays serene.",
+        "studio.m1": "VIP rating",
+        "studio.m2": "Brides & galas",
+        "studio.m3": "By appointment",
+        "book.eyebrow": "Private Concierge · WhatsApp",
+        "book.title": "Your Lumière moment <em>one tap away.</em>",
+        "book.lead": "Your custom package and live total are ready. Pick your preferred date and time to confirm immediately on WhatsApp.",
+        "ticket.label": "YOUR PACKAGE",
+        "form.kicker": "BEAUTY CONCIERGE",
+        "form.heading": "Complete reservation",
+        "form.nameLabel": "Your name",
+        "form.namePlaceholder": "e.g., Sofia Mendes",
+        "form.artistLabel": "Specialist",
+        "form.anyArtist": "First available",
+        "form.dayLabel": "Preferred day",
+        "form.today": "Today",
+        "form.tomorrow": "Tomorrow",
+        "form.friday": "Friday",
+        "form.saturday": "Saturday",
+        "form.timeLabel": "Time slot",
+        "form.submit": "Confirm Reservation on WhatsApp",
+        "footer.credit": 'Interactive demo by <a href="https://clutchjcs26.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Clutch.jcs Solutions</a>',
+        itemSingular: "treatment",
+        itemPlural: "treatments",
+        toastAdded: "added to your package",
+        toastArtist: "selected for your booking",
+        errName: "Please enter your name to confirm your reservation.",
+        errEmpty: "Select at least 1 treatment from the menu above.",
+        okWa: "Opening WhatsApp with your package ready...",
+        waHead: "Hi Lumière Studio! I would like to confirm this reservation:",
+        waName: "Client",
+        waArtist: "Specialist",
+        waWhen: "Slot",
+        waItems: "Treatments",
         waTotal: "Estimated total",
-        waNotes: "Notes",
     },
 };
 
+const HERO_UNIVERSES = [
+    { id: "brushing", word: "LUMIÈRE", edge: "#1c0c12", center: "#592539", accent: "#e8a998", glow: "rgba(232,169,152,0.34)", priceAoa: 18000, dur: "60 min", img: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1200&q=82", pt: { idx: "01 / 04 — ASSINATURA", tag: "Assinatura da casa", title: "Brushing & Gloss Capilar", desc: "Hidratação nutritiva, proteção térmica e movimento sedoso que dura dias." }, en: { idx: "01 / 04 — SIGNATURE", tag: "House signature", title: "Blowout & Hair Gloss", desc: "Deep nutrition, thermal shield, and silky movement that lasts for days." } },
+    { id: "make-soft", word: "EDITORIAL", edge: "#1f100d", center: "#5a2b20", accent: "#f0b494", glow: "rgba(240,180,148,0.34)", priceAoa: 28000, dur: "75 min", img: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=82", pt: { idx: "02 / 04 — EVENTOS", tag: "Galas & Noivas", title: "Maquilhagem Editorial", desc: "Pele radiante de alta fixação pensada para fotografar com perfeição." }, en: { idx: "02 / 04 — EVENTS", tag: "Galas & Bridal", title: "Editorial Makeup", desc: "Long-wear luminous skin crafted to look effortless in person and on camera." } },
+    { id: "gel", word: "COUTURE", edge: "#1a130c", center: "#4b3421", accent: "#e5c38b", glow: "rgba(229,195,139,0.34)", priceAoa: 12000, dur: "60 min", img: "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=1200&q=82", pt: { idx: "03 / 04 — NAIL BAR", tag: "Acabamento fino", title: "Manicure Gel Premium", desc: "Estrutura delicada, elegante e resistente com brilho por até 3 semanas." }, en: { idx: "03 / 04 — NAIL BAR", tag: "Sculpted finish", title: "Premium Gel Manicure", desc: "Refined, sculpted nails with up to 3 weeks of glossy wear." } },
+    { id: "spa-capilar", word: "BOTÂNICO", edge: "#0c1813", center: "#204436", accent: "#9dd4b8", glow: "rgba(157,212,184,0.32)", priceAoa: 22000, dur: "75 min", img: "https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=1200&q=82", pt: { idx: "04 / 04 — BEM-ESTAR", tag: "Terapia relaxante", title: "Ritual Spa Capilar", desc: "Óleos botânicos aquecidos e massagem craniana para devolver força e brilho." }, en: { idx: "04 / 04 — WELLNESS", tag: "Botanical care", title: "Hair Spa Ritual", desc: "Warm botanical oils and scalp therapy to restore strength and silky shine." } },
+];
+
 const TREATMENTS = [
-    { id: "brushing", cat: "cabelo", price: 18000, duration: 60, pt: { catLabel: "Cabelo", name: "Brushing & Gloss Capilar", desc: "Lavagem nutritiva, hidratação com queratina suave e finalização com brilho espelhado." }, en: { catLabel: "Hair", name: "Blowout & Hair Gloss", desc: "Nourishing wash, silk keratin mask, and mirror-shine blowout finish." } },
-    { id: "lace", cat: "cabelo", price: 25000, duration: 90, pt: { catLabel: "Cabelo", name: "Aplicação & Estilização de Lace", desc: "Fixação invisível, baby hair natural e modelagem personalizada." }, en: { catLabel: "Hair", name: "Seamless Lace Install & Styling", desc: "Invisible melt, natural hairline detailing, and bespoke styling." } },
-    { id: "trancas", cat: "cabelo", price: 24000, duration: 120, pt: { catLabel: "Cabelo", name: "Tranças & Penteado Editorial", desc: "Acabamento leve, sem tensão e com proteção do couro cabeludo." }, en: { catLabel: "Hair", name: "Editorial Braids & Updo", desc: "Tension-free, lightweight craftsmanship with scalp nourishment." } },
-    { id: "make-soft", cat: "make", price: 28000, duration: 75, pt: { catLabel: "Maquilhagem", name: "Maquilhagem Soft Glam / Eventos", desc: "Pele luminosa de longa duração à prova do clima de Luanda + pestanas incluídas." }, en: { catLabel: "Makeup", name: "Soft Glam / Event Makeup", desc: "Humidity-proof luminous skin tailored for Luanda + luxury lashes included." } },
-    { id: "sobrancelha", cat: "make", price: 10000, duration: 35, pt: { catLabel: "Maquilhagem", name: "Design de Sobrancelha & Henna", desc: "Arquitetura facial equilibrada com definição natural." }, en: { catLabel: "Makeup", name: "Brow Architecture & Henna", desc: "Balanced facial mapping with soft, natural tint definition." } },
-    { id: "gel", cat: "unhas", price: 12000, duration: 60, pt: { catLabel: "Unhas", name: "Manicure Gel Premium", desc: "Cuticulagem delicada, nivelamento fino e esmaltação em gel duradoura." }, en: { catLabel: "Nails", name: "Premium Gel Manicure", desc: "Delicate cuticle care, structured overlay, and long-wear gel polish." } },
-    { id: "pedicure", cat: "unhas", price: 14000, duration: 60, pt: { catLabel: "Unhas", name: "Pedicure Spa + Gel", desc: "Esfoliação botânica, hidratação profunda e acabamento perfeito." }, en: { catLabel: "Nails", name: "Botanical Spa Pedicure + Gel", desc: "Botanical exfoliation, deep hydration, and lasting gel color." } },
-    { id: "spa-capilar", cat: "spa", price: 22000, duration: 75, pt: { catLabel: "Spa & Pacotes", name: "Ritual Spa Capilar & Massagem", desc: "Detox do couro cabeludo, vapor ozonizado e nutrição intensa." }, en: { catLabel: "Spa & Packages", name: "Hair Spa Ritual & Massage", desc: "Scalp detox, mist hydration therapy, and relaxing head massage." } },
-    { id: "pacote-vip", cat: "spa", price: 52000, duration: 180, pt: { catLabel: "Spa & Pacotes", name: "Dia Lumière (Cabelo + Make + Unhas)", desc: "Pacote completo para festas, casamentos ou sessões fotográficas com espumante." }, en: { catLabel: "Spa & Packages", name: "Lumière VIP Day (Hair + Makeup + Nails)", desc: "Complete event package for weddings, galas, or shoots with bubbly." } },
+    { id: "brushing", num: "01", priceAoa: 18000, dur: "60 min", img: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=900&q=80", pt: { name: "Brushing & Gloss Capilar", desc: "Lavagem nutritiva, selagem térmica e ondas naturais com brilho espelhado." }, en: { name: "Blowout & Hair Gloss", desc: "Nourishing wash, thermal seal, and silky waves with mirror shine." } },
+    { id: "make-soft", num: "02", priceAoa: 28000, dur: "75 min", img: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80", pt: { name: "Maquilhagem Editorial", desc: "Preparação de pele luminosa, pestanas naturais e fixação 16 horas." }, en: { name: "Editorial Makeup", desc: "Luminous skin prep, natural lashes, and 16-hour gala wear." } },
+    { id: "gel", num: "03", priceAoa: 12000, dur: "60 min", img: "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=900&q=80", pt: { name: "Manicure Gel Premium", desc: "Cuticulagem russa suave, nivelamento fino e esmaltação neutra ou francesa." }, en: { name: "Premium Gel Manicure", desc: "Gentle cuticle care, ultra-thin apex, and neutral or French polish." } },
+    { id: "spa-capilar", num: "04", priceAoa: 22000, dur: "75 min", img: "https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=900&q=80", pt: { name: "Ritual Spa Capilar", desc: "Detox do couro cabeludo, vapor botânico e reconstrução lipídica." }, en: { name: "Botanical Hair Spa", desc: "Scalp detox, botanical steam mist, and deep lipid reconstruction." } },
+    { id: "brows", num: "05", priceAoa: 9500, dur: "40 min", img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=900&q=80", pt: { name: "Brow Lamination & Design", desc: "Alinhamento orgânico dos fios com nutrição de queratina." }, en: { name: "Brow Lamination & Sculpt", desc: "Organic brow lifting with keratin conditioning." } },
+    { id: "bridal", num: "06", priceAoa: 85000, dur: "180 min", img: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80", pt: { name: "Pacote Noiva & Gala VIP", desc: "Penteado de assinatura + maquilhagem editorial + manicure + cabine privada." }, en: { name: "Bridal & Gala VIP Suite", desc: "Signature updo + editorial makeup + gel manicure + private suite." } },
 ];
 
-const STAGE_ITEMS = [
-    { id: "brushing", priceAoa: 18000, duration: "60 min", accent: "#b66858", tint: "rgba(182, 104, 88, 0.16)", image: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1200&q=82", pt: { badge: "Assinatura da casa", title: "Brushing & Gloss Capilar", desc: "Hidratação nutritiva, proteção térmica e movimento sedoso que dura dias." }, en: { badge: "House signature", title: "Blowout & Hair Gloss", desc: "Deep nutrition, heat protection, and silky movement that lasts for days." } },
-    { id: "make-soft", priceAoa: 28000, duration: "75 min", accent: "#8b4a64", tint: "rgba(139, 74, 100, 0.16)", image: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=82", pt: { badge: "Eventos & Galas", title: "Maquilhagem Editorial", desc: "Pele radiante de alta fixação pensada para fotografar com perfeição." }, en: { badge: "Events & Galas", title: "Editorial Makeup", desc: "Long-wear luminous skin crafted to look effortless in person and on camera." } },
-    { id: "gel", priceAoa: 12000, duration: "60 min", accent: "#a87d43", tint: "rgba(168, 125, 67, 0.16)", image: "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=1200&q=82", pt: { badge: "Nail Bar", title: "Manicure Gel Premium", desc: "Acabamento fino, elegante e resistente por até 3 semanas." }, en: { badge: "Nail Bar", title: "Premium Gel Manicure", desc: "Refined, sculpted finish with up to 3 weeks of glossy wear." } },
-    { id: "spa-capilar", priceAoa: 22000, duration: "75 min", accent: "#4f7a65", tint: "rgba(79, 122, 101, 0.16)", image: "https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=1200&q=82", pt: { badge: "Bem-estar", title: "Ritual Spa Capilar", desc: "Terapia relaxante com óleos botânicos para devolver força e brilho." }, en: { badge: "Wellness", title: "Hair Spa Ritual", desc: "Botanical oil therapy designed to restore strength, softness, and shine." } },
+const ARTISTS = [
+    { name: "Inês Almeida", img: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=80", pt: { role: "Diretora Criativa · Hair", spec: "Especialista em cortes arquitetónicos, gloss e penteados de noiva." }, en: { role: "Creative Director · Hair", spec: "Specialist in architectural cuts, hair gloss, and bridal styling." } },
+    { name: "Carla Nogueira", img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80", pt: { role: "Maquilhadora Editorial", spec: "Pele natural de alta definição para galas, televisão e fotografia." }, en: { role: "Editorial Makeup Artist", spec: "High-definition luminous skin for galas, press, and bridal shoots." } },
+    { name: "Mónica Baptista", img: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80", pt: { role: "Nail Designer & Spa", spec: "Manicure minimalista de precisão e terapias botânicas relaxantes." }, en: { role: "Nail Designer & Spa", spec: "Minimalist sculpted gel nails and calming botanical rituals." } },
 ];
 
-const CURRENCIES = {
-    AOA: { rate: 1, format: (v) => `${Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")} Kz` },
-    USD: { rate: 920, format: (v) => `$${Math.max(1, Math.round(v)).toLocaleString("en-US")}` },
-    EUR: { rate: 1000, format: (v) => `€${Math.max(1, Math.round(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")}` },
-    BRL: { rate: 160, format: (v) => `R$ ${Math.max(5, Math.round(v / 5) * 5).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")}` },
-};
+const params = new URLSearchParams(window.location.search);
+let currentLang = params.get("lang") === "en" ? "en" : "pt";
+let currentCur = CURRENCIES[params.get("cur")?.toUpperCase()] ? params.get("cur").toUpperCase() : "AOA";
+let currentStage = 0;
+let slideSlot = "a";
+let selectedIds = new Set(["brushing"]);
+let pickedArtist = "";
+let autoTimer = null;
+let hasInitializedLang = false;
 
-const selected = new Set(["brushing"]);
-let currentLang = "pt";
-let currentCurrency = "AOA";
-let manualCurrency = false;
-let activeStage = 0;
-let activeSlot = "a";
-let activeFilter = "all";
-let chosenTime = "11:30";
+function formatPrice(aoa) { const c = CURRENCIES[currentCur]; return c.fmt(aoa * c.rate); }
+const toastEl = document.getElementById("toast");
+let toastTimer;
+function showToast(msg) { toastEl.textContent = msg; toastEl.classList.add("is-visible"); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2400); }
 
-function formatKz(n) {
-    if (n === 0) return currentCurrency === "AOA" ? "0 Kz" : currentCurrency === "USD" ? "$0" : currentCurrency === "EUR" ? "€0" : "R$ 0";
-    const cfg = CURRENCIES[currentCurrency] || CURRENCIES.AOA;
-    return cfg.format(n / cfg.rate);
-}
+const rootEl = document.documentElement;
+const giantWordEl = document.getElementById("hero-giant-word");
+function setUniverse(idx, animate = true) {
+    currentStage = idx;
+    const u = HERO_UNIVERSES[idx];
+    const copy = u[currentLang];
+    rootEl.style.setProperty("--hero-edge", u.edge);
+    rootEl.style.setProperty("--hero-center", u.center);
+    rootEl.style.setProperty("--accent", u.accent);
+    rootEl.style.setProperty("--accent-glow", u.glow);
 
-function updateMoneyNodes() {
-    document.querySelectorAll("[data-money-aoa]").forEach((el) => {
-        el.textContent = formatKz(Number(el.dataset.moneyAoa));
-    });
-}
+    if (animate && giantWordEl.textContent !== u.word) {
+        giantWordEl.classList.add("is-switching");
+        setTimeout(() => { giantWordEl.textContent = u.word; giantWordEl.classList.remove("is-switching"); }, 180);
+    } else { giantWordEl.textContent = u.word; }
 
-const stageCounter = document.getElementById("stage-counter");
-const stageBadge = document.getElementById("stage-badge");
-const stageTitle = document.getElementById("stage-title");
-const stageDesc = document.getElementById("stage-desc");
-const stagePrice = document.getElementById("stage-price");
-const stageDuration = document.getElementById("stage-duration");
-const imgA = document.getElementById("stage-img-a");
-const imgB = document.getElementById("stage-img-b");
-const stageTabs = document.querySelectorAll(".stage-tab");
+    document.getElementById("hero-index").textContent = copy.idx;
+    document.getElementById("dossier-tag").textContent = copy.tag;
+    document.getElementById("dossier-dur").textContent = u.dur;
+    document.getElementById("dossier-title").textContent = copy.title;
+    document.getElementById("dossier-desc").textContent = copy.desc;
+    document.getElementById("dossier-price").textContent = formatPrice(u.priceAoa);
 
-function setStage(idx, swapImg = true) {
-    activeStage = idx;
-    const item = STAGE_ITEMS[idx];
-    const copy = item[currentLang];
-    document.documentElement.style.setProperty("--stage-accent", item.accent);
-    document.documentElement.style.setProperty("--stage-tint", item.tint);
-
-    stageCounter.textContent = `0${idx + 1} / 0${STAGE_ITEMS.length}`;
-    stageBadge.textContent = copy.badge;
-    stageTitle.textContent = copy.title;
-    stageDesc.textContent = copy.desc;
-    stagePrice.textContent = formatKz(item.priceAoa);
-    stageDuration.textContent = item.duration;
-
-    const current = activeSlot === "a" ? imgA : imgB;
-    const next = activeSlot === "a" ? imgB : imgA;
-    if (swapImg && current.src !== item.image) {
-        next.src = item.image;
-        next.alt = copy.title;
-        next.removeAttribute("aria-hidden");
+    const cur = slideSlot === "a" ? document.getElementById("hero-slide-a") : document.getElementById("hero-slide-b");
+    const next = slideSlot === "a" ? document.getElementById("hero-slide-b") : document.getElementById("hero-slide-a");
+    if (animate && cur.src !== u.img) {
+        next.classList.remove("is-exiting", "is-active");
+        next.src = u.img; next.alt = copy.title; next.removeAttribute("aria-hidden");
+        void next.offsetWidth;
+        cur.classList.remove("is-active"); cur.classList.add("is-exiting"); cur.setAttribute("aria-hidden", "true");
         next.classList.add("is-active");
-        current.classList.remove("is-active");
-        current.setAttribute("aria-hidden", "true");
-        activeSlot = activeSlot === "a" ? "b" : "a";
-    } else {
-        current.alt = copy.title;
-    }
+        slideSlot = slideSlot === "a" ? "b" : "a";
+    } else { cur.src = u.img; cur.alt = copy.title; }
 
-    stageTabs.forEach((t, i) => {
-        const on = i === idx;
-        t.classList.toggle("is-active", on);
-        t.setAttribute("aria-selected", String(on));
-    });
+    document.querySelectorAll(".orb-item").forEach((b, i) => { b.classList.toggle("is-active", i === idx); b.setAttribute("aria-selected", String(i === idx)); });
 }
-
-stageTabs.forEach((btn) => btn.addEventListener("click", () => setStage(Number(btn.dataset.stage))));
-
-document.getElementById("stage-pick-btn").addEventListener("click", () => {
-    selected.add(STAGE_ITEMS[activeStage].id);
-    renderMenu();
-    renderSummary();
-    document.getElementById("reservar").scrollIntoView({ behavior: "smooth" });
+function startAuto() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    clearInterval(autoTimer);
+    autoTimer = setInterval(() => setUniverse((currentStage + 1) % HERO_UNIVERSES.length, true), 5800);
+}
+document.querySelectorAll(".orb-item").forEach((b) => b.addEventListener("click", () => { setUniverse(Number(b.dataset.stage), true); startAuto(); }));
+document.getElementById("dossier-add").addEventListener("click", () => {
+    const u = HERO_UNIVERSES[currentStage];
+    selectedIds.add(u.id);
+    renderLedger();
+    showToast(`${u[currentLang].title} — ${TRANSLATIONS[currentLang].toastAdded}`);
 });
 
-const menuGrid = document.getElementById("menu-grid");
-const summaryList = document.getElementById("summary-list");
-const summaryPrice = document.getElementById("summary-price");
-const summaryDuration = document.getElementById("summary-duration");
-const headerCount = document.getElementById("header-count");
-
-function renderMenu() {
-    const dict = I18N[currentLang];
-    menuGrid.innerHTML = TREATMENTS.map((t) => {
-        const copy = t[currentLang];
-        const on = selected.has(t.id);
-        const hidden = activeFilter !== "all" && t.cat !== activeFilter;
+const ledgerEl = document.getElementById("treatment-ledger");
+const previewFrame = document.getElementById("ledger-preview-frame");
+const previewImg = document.getElementById("ledger-preview-img");
+function updateLedgerPreview(item) {
+    if (previewImg.src !== item.img) {
+        previewFrame.classList.add("is-swapping");
+        setTimeout(() => { previewImg.src = item.img; previewImg.alt = item[currentLang].name; previewFrame.classList.remove("is-swapping"); }, 130);
+    }
+    document.getElementById("ledger-preview-num").textContent = item.num;
+    document.getElementById("ledger-preview-dur").textContent = item.dur;
+}
+function renderLedger() {
+    const dict = TRANSLATIONS[currentLang];
+    ledgerEl.innerHTML = TREATMENTS.map((t) => {
+        const sel = selectedIds.has(t.id);
         return `
-            <article class="menu-item${on ? " is-selected" : ""}${hidden ? " is-hidden" : ""}">
-                <div>
-                    <span class="menu-cat">${copy.catLabel}</span>
-                    <h3>${copy.name}</h3>
-                    <p>${copy.desc}</p>
-                </div>
-                <div class="menu-right">
-                    <div>
-                        <div class="menu-price">${formatKz(t.price)}</div>
-                        <div class="menu-time">${t.duration} min</div>
-                    </div>
-                    <button type="button" class="toggle-btn" data-toggle="${t.id}">
-                        ${on ? dict.btnAdded : dict.btnAdd}
-                    </button>
-                </div>
-            </article>
+            <button type="button" class="service-row${sel ? " is-selected" : ""}" data-id="${t.id}" aria-pressed="${sel}" data-cursor="${sel ? "✓" : "+"}">
+                <span class="s-num">${t.num}</span>
+                <span class="s-main"><h3>${t[currentLang].name}</h3><p>${t[currentLang].desc}</p></span>
+                <span class="s-right">
+                    <span class="s-price-col"><strong class="s-price">${formatPrice(t.priceAoa)}</strong><span class="s-dur">${t.dur}</span></span>
+                    <span class="s-check" aria-hidden="true">${sel ? "✓" : "+"}</span>
+                </span>
+            </button>
         `;
     }).join("");
-
-    menuGrid.querySelectorAll("[data-toggle]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-            const id = btn.dataset.toggle;
-            if (selected.has(id)) selected.delete(id);
-            else selected.add(id);
-            renderMenu();
-            renderSummary();
+    ledgerEl.querySelectorAll(".service-row").forEach((row) => {
+        const item = TREATMENTS.find((x) => x.id === row.dataset.id);
+        row.addEventListener("mouseenter", () => updateLedgerPreview(item));
+        row.addEventListener("click", () => {
+            if (selectedIds.has(item.id)) selectedIds.delete(item.id);
+            else selectedIds.add(item.id);
+            updateLedgerPreview(item);
+            renderLedger();
         });
     });
+
+    const chosen = TREATMENTS.filter((t) => selectedIds.has(t.id));
+    const totalAoa = chosen.reduce((a, t) => a + t.priceAoa, 0);
+    document.getElementById("summary-count").textContent = `${chosen.length} ${chosen.length === 1 ? dict.itemSingular : dict.itemPlural}`;
+    document.getElementById("summary-total").textContent = formatPrice(totalAoa);
+    document.getElementById("ticket-total").textContent = formatPrice(totalAoa);
+    document.getElementById("ticket-list").innerHTML = chosen.length
+        ? chosen.map((t) => `<li><span>${t[currentLang].name} (${t.dur})</span><strong>${formatPrice(t.priceAoa)}</strong></li>`).join("")
+        : `<li><span>${dict.errEmpty}</span></li>`;
+    bindCursorTargets();
 }
 
-function renderSummary() {
-    const dict = I18N[currentLang];
-    const items = TREATMENTS.filter((t) => selected.has(t.id));
-    if (!items.length) {
-        summaryList.innerHTML = `<li><span>${dict.emptyList}</span></li>`;
-        summaryPrice.textContent = formatKz(0);
-        summaryDuration.textContent = "—";
-        headerCount.hidden = true;
-        return;
-    }
-
-    let total = 0;
-    let mins = 0;
-    summaryList.innerHTML = items.map((t) => {
-        total += t.price;
-        mins += t.duration;
-        return `<li><span>${t[currentLang].name}</span><strong>${formatKz(t.price)}</strong></li>`;
-    }).join("");
-
-    summaryPrice.textContent = formatKz(total);
-    summaryDuration.textContent = `${mins} min`;
-    headerCount.textContent = String(items.length);
-    headerCount.hidden = false;
-}
-
-document.querySelectorAll(".filter-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-        activeFilter = btn.dataset.filter;
-        document.querySelectorAll(".filter-btn").forEach((b) => {
-            const on = b === btn;
-            b.classList.toggle("is-active", on);
-            b.setAttribute("aria-pressed", String(on));
+const artistsGrid = document.getElementById("artists-grid");
+function renderArtists() {
+    artistsGrid.innerHTML = ARTISTS.map((a) => `
+        <button type="button" class="artist-card${pickedArtist === a.name ? " is-picked" : ""}" data-artist="${a.name}" data-cursor="ESCOLHER">
+            <div class="artist-photo"><img src="${a.img}" alt="${a.name}" loading="lazy"></div>
+            <div class="artist-info"><span class="artist-role">${a[currentLang].role}</span><h3>${a.name}</h3><p>${a[currentLang].spec}</p></div>
+        </button>
+    `).join("");
+    artistsGrid.querySelectorAll(".artist-card").forEach((card) => {
+        card.addEventListener("click", () => {
+            pickedArtist = card.dataset.artist;
+            document.getElementById("b-artist").value = pickedArtist;
+            renderArtists();
+            showToast(`${pickedArtist} — ${TRANSLATIONS[currentLang].toastArtist}`);
         });
-        renderMenu();
     });
-});
-
-document.getElementById("clear-all").addEventListener("click", () => {
-    selected.clear();
-    renderMenu();
-    renderSummary();
-});
-
-document.querySelectorAll("[data-pick]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-        document.getElementById("specialist-select").value = btn.dataset.pick;
-        document.getElementById("reservar").scrollIntoView({ behavior: "smooth" });
-    });
-});
-
-document.querySelectorAll(".slot-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-        chosenTime = btn.dataset.time;
-        document.querySelectorAll(".slot-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
-    });
-});
-
-function setCurrency(cur, isUserAction = false) {
-    if (!CURRENCIES[cur]) return;
-    currentCurrency = cur;
-    if (isUserAction) manualCurrency = true;
-    document.querySelectorAll("[data-currency-select]").forEach((sel) => { sel.value = cur; });
-    updateMoneyNodes();
-    renderMenu();
-    renderSummary();
-    setStage(activeStage, false);
-    try { localStorage.setItem("lumiere_currency", cur); } catch {}
+    bindCursorTargets();
 }
 
-function setLanguage(lang, isUserClick = false) {
-    if (!I18N[lang]) return;
+const curDesktop = document.getElementById("currency-select");
+const curMobile = document.getElementById("currency-select-mobile");
+function setCurrency(cur) { if (!CURRENCIES[cur]) return; currentCur = cur; curDesktop.value = cur; curMobile.value = cur; setUniverse(currentStage, false); renderLedger(); }
+curDesktop.addEventListener("change", () => setCurrency(curDesktop.value));
+curMobile.addEventListener("change", () => setCurrency(curMobile.value));
+
+function setLanguage(lang) {
+    if (!TRANSLATIONS[lang]) return;
+    if (hasInitializedLang) document.body.classList.add("lang-switched");
     currentLang = lang;
-    if (isUserClick) {
-        if (lang === "en" && currentCurrency === "AOA") setCurrency("USD", false);
-        else if (lang === "pt" && !manualCurrency && currentCurrency === "USD") setCurrency("AOA", false);
-    }
-    const dict = I18N[lang];
+    const dict = TRANSLATIONS[lang];
     document.documentElement.lang = lang === "pt" ? "pt-AO" : "en";
     document.title = dict.pageTitle;
-
-    document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.dataset.i18n;
-        if (dict[key]) el.textContent = dict[key];
-    });
-    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
-        const key = el.dataset.i18nHtml;
-        if (dict[key]) el.innerHTML = dict[key];
-    });
-    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-        const key = el.dataset.i18nPlaceholder;
-        if (dict[key]) el.setAttribute("placeholder", dict[key]);
-    });
-
-    document.querySelectorAll(".lang-btn").forEach((btn) => {
-        const on = btn.dataset.lang === lang;
-        btn.classList.toggle("is-active", on);
-        btn.setAttribute("aria-pressed", String(on));
-    });
-
-    updateMoneyNodes();
-    renderMenu();
-    renderSummary();
-    setStage(activeStage, false);
-
-    try { localStorage.setItem("lumiere_lang", lang); } catch {}
+    document.querySelectorAll("[data-i18n]").forEach((el) => { if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n]; });
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => { if (dict[el.dataset.i18nHtml]) el.innerHTML = dict[el.dataset.i18nHtml]; });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { if (dict[el.dataset.i18nPlaceholder]) el.setAttribute("placeholder", dict[el.dataset.i18nPlaceholder]); });
+    document.querySelectorAll(".lang-btn").forEach((b) => { b.classList.toggle("is-active", b.dataset.lang === lang); b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
+    setUniverse(currentStage, false);
+    renderLedger();
+    renderArtists();
+    revealInView();
+    hasInitializedLang = true;
 }
+document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => setLanguage(b.dataset.lang)));
 
-document.querySelectorAll(".lang-btn").forEach((btn) => {
-    btn.addEventListener("click", () => setLanguage(btn.dataset.lang, true));
-});
-document.querySelectorAll("[data-currency-select]").forEach((sel) => {
-    sel.addEventListener("change", () => setCurrency(sel.value, true));
-});
-
-const form = document.getElementById("booking-form");
-const feedback = document.getElementById("form-feedback");
-
-form.addEventListener("submit", (e) => {
+const bookingForm = document.getElementById("booking-form");
+const formStatus = document.getElementById("form-status");
+bookingForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    const dict = I18N[currentLang];
-    const name = form.elements.name.value.trim();
-    const specOpt = form.elements.specialist.selectedOptions[0];
-    const dayOpt = form.elements.day.selectedOptions[0];
-    const specialist = specOpt ? specOpt.textContent : form.elements.specialist.value;
-    const day = dayOpt ? dayOpt.textContent : form.elements.day.value;
-    const notes = form.elements.notes.value.trim();
-    const items = TREATMENTS.filter((t) => selected.has(t.id));
-
-    feedback.classList.remove("is-error");
-    if (!name) {
-        feedback.textContent = dict.errName;
-        feedback.classList.add("is-error");
-        form.elements.name.focus();
-        return;
-    }
-
-    const total = items.reduce((acc, t) => acc + t.price, 0);
-    const listText = items.length ? items.map((t) => `• ${t[currentLang].name} — ${formatKz(t.price)}`).join("\n") : dict.waTbd;
-    const text = [
-        dict.waIntro,
-        "",
-        `${dict.waClient}: ${name}`,
-        `${dict.waSpec}: ${specialist}`,
-        `${dict.waWhen}: ${day} ${dict.waAt} ${chosenTime}`,
-        "",
-        dict.waList,
-        listText,
-        items.length ? `\n${dict.waTotal}: ${formatKz(total)}` : "",
-        notes ? `${dict.waNotes}: ${notes}` : "",
-    ].filter(Boolean).join("\n");
-
-    feedback.textContent = dict.okWa;
-    window.open(`https://wa.me/244959863822?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    const dict = TRANSLATIONS[currentLang];
+    const name = bookingForm.elements.name.value.trim();
+    const chosen = TREATMENTS.filter((t) => selectedIds.has(t.id));
+    formStatus.classList.remove("is-error");
+    if (!name) { formStatus.textContent = dict.errName; formStatus.classList.add("is-error"); return; }
+    if (!chosen.length) { formStatus.textContent = dict.errEmpty; formStatus.classList.add("is-error"); return; }
+    const totalAoa = chosen.reduce((a, t) => a + t.priceAoa, 0);
+    const itemsText = chosen.map((t) => `• ${t[currentLang].name} (${formatPrice(t.priceAoa)})`).join("\n");
+    const msg = `${dict.waHead}\n\n${dict.waName}: ${name}\n${dict.waArtist}: ${bookingForm.elements.artist.value}\n${dict.waWhen}: ${bookingForm.elements.day.value} · ${bookingForm.elements.time.value}\n\n${dict.waItems}:\n${itemsText}\n\n${dict.waTotal}: ${formatPrice(totalAoa)}`;
+    formStatus.textContent = dict.okWa;
+    window.open(`https://wa.me/244959863822?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
 });
+
+const progressBar = document.getElementById("scroll-progress");
+const siteHeader = document.getElementById("top");
+const giantLayer = document.getElementById("hero-giant-layer");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const revealEls = Array.from(document.querySelectorAll(".reveal"));
+function revealInView() {
+    const threshold = window.innerHeight * 1.02;
+    revealEls.forEach((el) => { if (!el.classList.contains("is-visible") && el.getBoundingClientRect().top <= threshold) el.classList.add("is-visible"); });
+}
+function revealUpToTarget(hash) {
+    if (!hash || hash === "#") return;
+    const t = document.querySelector(hash);
+    if (t) {
+        const limitY = t.getBoundingClientRect().top + window.scrollY + window.innerHeight;
+        revealEls.forEach((el) => {
+            const elY = el.getBoundingClientRect().top + window.scrollY;
+            if (elY <= limitY || t.contains(el)) el.classList.add("is-visible");
+        });
+    }
+    setTimeout(revealInView, 150);
+    setTimeout(revealInView, 500);
+}
+window.addEventListener("scroll", () => {
+    const st = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = max > 0 ? `${(st / max) * 100}%` : "0%";
+    siteHeader.classList.toggle("is-scrolled", st > 24);
+    if (!reducedMotion && st < window.innerHeight * 1.2) giantLayer.style.transform = `translateY(${st * 0.15}px)`;
+    if (!reducedMotion) {
+        document.querySelectorAll("[data-parallax]").forEach((el) => {
+            const offset = (el.getBoundingClientRect().top - window.innerHeight * 0.5) * (Number(el.dataset.parallax) || 0.05);
+            el.style.transform = `translateY(${offset.toFixed(1)}px)`;
+        });
+    }
+    revealInView();
+}, { passive: true });
+if ("IntersectionObserver" in window && !reducedMotion) {
+    const obs = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-visible"); obs.unobserve(en.target); } }), { threshold: 0.01, rootMargin: "0px 0px 40px 0px" });
+    revealEls.forEach((el) => obs.observe(el));
+} else { revealEls.forEach((el) => el.classList.add("is-visible")); }
+document.querySelectorAll('a[href^="#"]').forEach((l) => l.addEventListener("click", () => { if (mobileDrawer.classList.contains("is-open")) closeDrawer(); revealUpToTarget(l.getAttribute("href")); }));
+window.addEventListener("hashchange", () => revealUpToTarget(window.location.hash));
+
+const finePointer = window.matchMedia("(pointer: fine)").matches && !reducedMotion;
+const cursorEl = document.getElementById("custom-cursor");
+const cursorLabel = document.getElementById("cursor-label");
+const visualFrame = document.getElementById("visual-frame");
+if (finePointer) {
+    let cx = 0, cy = 0, tx = 0, ty = 0;
+    document.addEventListener("mousemove", (e) => { tx = e.clientX; ty = e.clientY; cursorEl.classList.add("is-visible"); });
+    document.addEventListener("mouseleave", () => cursorEl.classList.remove("is-visible"));
+    (function loop() { cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18; cursorEl.style.left = `${cx}px`; cursorEl.style.top = `${cy}px`; requestAnimationFrame(loop); })();
+    const heroEl = document.getElementById("hero");
+    heroEl.addEventListener("mousemove", (e) => { const r = heroEl.getBoundingClientRect(); visualFrame.style.transform = `translate3d(${((e.clientX - r.left) / r.width - 0.5) * -14}px, ${((e.clientY - r.top) / r.height - 0.5) * -10}px, 0)`; });
+    heroEl.addEventListener("mouseleave", () => { visualFrame.style.transform = ""; });
+    document.querySelectorAll(".magnetic").forEach((btn) => {
+        btn.addEventListener("mousemove", (e) => { const r = btn.getBoundingClientRect(); btn.style.transform = `translate(${(e.clientX - (r.left + r.width / 2)) * 0.16}px, ${(e.clientY - (r.top + r.height / 2)) * 0.16}px)`; });
+        btn.addEventListener("mouseleave", () => { btn.style.transform = ""; });
+    });
+}
+function bindCursorTargets() {
+    if (!finePointer) return;
+    document.querySelectorAll("[data-cursor]").forEach((el) => {
+        if (el.dataset.cursorBound) return;
+        el.dataset.cursorBound = "1";
+        el.addEventListener("mouseenter", () => { cursorLabel.textContent = el.dataset.cursor; cursorEl.classList.add("is-expanded"); });
+        el.addEventListener("mouseleave", () => { cursorEl.classList.remove("is-expanded"); cursorLabel.textContent = ""; });
+    });
+}
 
 const menuToggle = document.getElementById("menu-toggle");
 const mobileDrawer = document.getElementById("mobile-drawer");
 const drawerBackdrop = document.getElementById("drawer-backdrop");
 const drawerClose = document.getElementById("drawer-close");
-
-function openDrawer() {
-    mobileDrawer.classList.add("is-open");
-    mobileDrawer.setAttribute("aria-hidden", "false");
-    drawerBackdrop.hidden = false;
-    requestAnimationFrame(() => drawerBackdrop.classList.add("is-visible"));
-    menuToggle.setAttribute("aria-expanded", "true");
-    document.body.classList.add("drawer-open");
-}
-
-function closeDrawer() {
-    mobileDrawer.classList.remove("is-open");
-    mobileDrawer.setAttribute("aria-hidden", "true");
-    drawerBackdrop.classList.remove("is-visible");
-    menuToggle.setAttribute("aria-expanded", "false");
-    document.body.classList.remove("drawer-open");
-    setTimeout(() => { if (!mobileDrawer.classList.contains("is-open")) drawerBackdrop.hidden = true; }, 220);
-}
-
+function openDrawer() { mobileDrawer.classList.add("is-open"); mobileDrawer.setAttribute("aria-hidden", "false"); drawerBackdrop.hidden = false; requestAnimationFrame(() => drawerBackdrop.classList.add("is-visible")); menuToggle.setAttribute("aria-expanded", "true"); document.body.classList.add("drawer-open"); drawerClose.focus(); }
+function closeDrawer() { mobileDrawer.classList.remove("is-open"); mobileDrawer.setAttribute("aria-hidden", "true"); drawerBackdrop.classList.remove("is-visible"); menuToggle.setAttribute("aria-expanded", "false"); document.body.classList.remove("drawer-open"); setTimeout(() => { if (!mobileDrawer.classList.contains("is-open")) drawerBackdrop.hidden = true; }, 240); }
 menuToggle.addEventListener("click", openDrawer);
 drawerClose.addEventListener("click", closeDrawer);
 drawerBackdrop.addEventListener("click", closeDrawer);
-document.querySelectorAll("[data-drawer-close]").forEach((el) => el.addEventListener("click", closeDrawer));
+document.querySelectorAll("[data-drawer-close]").forEach((el) => {
+    el.addEventListener("click", (e) => {
+        const href = el.getAttribute("href");
+        closeDrawer();
+        if (href && href.startsWith("#")) {
+            e.preventDefault();
+            revealUpToTarget(href);
+            const target = document.querySelector(href);
+            if (target) {
+                history.replaceState(null, "", href);
+                requestAnimationFrame(() => target.scrollIntoView({ behavior: "smooth" }));
+            }
+        }
+    });
+});
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && mobileDrawer.classList.contains("is-open")) closeDrawer(); });
 
-try {
-    const params = new URLSearchParams(window.location.search);
-    const pLang = (params.get("lang") || "").toLowerCase();
-    const pCur = (params.get("cur") || "").toUpperCase();
-    const saved = localStorage.getItem("lumiere_lang");
-    const savedCur = localStorage.getItem("lumiere_currency");
-    if (pLang === "en" || pLang === "pt") currentLang = pLang;
-    else if (saved === "en" || saved === "pt") currentLang = saved;
-    if (CURRENCIES[pCur]) { currentCurrency = pCur; manualCurrency = true; }
-    else if (CURRENCIES[savedCur]) currentCurrency = savedCur;
-    else if (currentLang === "en") currentCurrency = "USD";
-} catch {}
-
-setCurrency(currentCurrency, false);
-setLanguage(currentLang, false);
+setCurrency(currentCur);
+setLanguage(currentLang);
+bindCursorTargets();
+startAuto();
