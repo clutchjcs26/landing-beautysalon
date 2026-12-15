@@ -31,6 +31,12 @@
             </nav>
 
             <div class="header-actions">
+                <select class="currency-select" data-currency-select aria-label="Moeda / Currency">
+                    <option value="AOA">Kz</option>
+                    <option value="USD">US$</option>
+                    <option value="EUR">€ EUR</option>
+                    <option value="BRL">R$ BRL</option>
+                </select>
                 <div class="lang-switch" role="group" aria-label="Idioma / Language">
                     <button type="button" class="lang-btn is-active" data-lang="pt" aria-pressed="true">PT</button>
                     <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
@@ -70,9 +76,17 @@
             <a href="#reservar" data-drawer-close data-i18n="drawer.book">Reservar Horário</a>
         </nav>
         <div class="drawer-foot">
-            <div class="lang-switch lang-switch--drawer" role="group" aria-label="Idioma / Language">
-                <button type="button" class="lang-btn is-active" data-lang="pt" aria-pressed="true">PT</button>
-                <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+            <div class="drawer-controls">
+                <div class="lang-switch lang-switch--drawer" role="group" aria-label="Idioma / Language">
+                    <button type="button" class="lang-btn is-active" data-lang="pt" aria-pressed="true">PT</button>
+                    <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+                </div>
+                <select class="currency-select" data-currency-select aria-label="Moeda / Currency">
+                    <option value="AOA">Kz (AOA)</option>
+                    <option value="USD">US$ (USD)</option>
+                    <option value="EUR">€ (EUR)</option>
+                    <option value="BRL">R$ (BRL)</option>
+                </select>
             </div>
             <a class="btn btn-whatsapp btn-block" href="#reservar" data-drawer-close data-i18n="hero.ctaPrimary">Agendar no WhatsApp</a>
         </div>
@@ -108,7 +122,7 @@
                             <span data-i18n="hero.m1">Clientes em Luanda</span>
                         </div>
                         <div>
-                            <strong>10.000 Kz</strong>
+                            <strong data-money-aoa="10000">10.000 Kz</strong>
                             <span data-i18n="hero.m2">Serviços desde</span>
                         </div>
                         <div>

@@ -7,13 +7,13 @@ const I18N = {
         "nav.lookbook": "Lookbook",
         "nav.book": "Reservar",
         "header.cta": "Reservar",
-        "drawer.treatments": "Tratamentos & Kz",
+        "drawer.treatments": "Tratamentos & Preços",
         "drawer.book": "Reservar Horário",
         "hero.pill": "Miramar, Luanda · Terça a Domingo, 08h30 – 19h30",
         "hero.title": "Beleza natural elevada a <em>ritual de luxo.</em>",
         "hero.lead": "Um estúdio editorial dedicado ao cuidado capilar, maquilhagem luminosa e unhas de longa duração em Luanda. Monta o teu pacote em Kz e confirma a hora direto no WhatsApp.",
         "hero.ctaPrimary": "Agendar no WhatsApp",
-        "hero.ctaSecondary": "Explorar menu em Kz",
+        "hero.ctaSecondary": "Explorar menu",
         "hero.m1": "Clientes em Luanda",
         "hero.m2": "Serviços desde",
         "hero.m3": "Atendimento exclusivo",
@@ -28,7 +28,7 @@ const I18N = {
         "ribbon.r4": "Multicaixa, TPA & Transferência",
         "menu.eyebrow": "Menu de beleza",
         "menu.title": "Escolhe os teus <em>tratamentos.</em>",
-        "menu.sub": "Seleciona um ou vários serviços para calcular o valor em Kz na hora e enviar a reserva pronta pelo WhatsApp.",
+        "menu.sub": "Seleciona um ou vários serviços para calcular o valor na hora e enviar a reserva pronta pelo WhatsApp.",
         "filter.all": "Todos",
         "filter.hair": "Cabelo",
         "filter.make": "Maquilhagem",
@@ -98,13 +98,13 @@ const I18N = {
         "nav.lookbook": "Lookbook",
         "nav.book": "Book",
         "header.cta": "Book",
-        "drawer.treatments": "Treatments & Kz",
+        "drawer.treatments": "Treatments & Prices",
         "drawer.book": "Book Appointment",
         "hero.pill": "Miramar, Luanda · Tue to Sun, 08:30 – 19:30",
         "hero.title": "Natural beauty elevated to a <em>luxury ritual.</em>",
         "hero.lead": "An editorial beauty studio dedicated to haircare, luminous makeup, and long-lasting gel nails in Luanda. Build your custom package in Kz and confirm directly on WhatsApp.",
         "hero.ctaPrimary": "Book on WhatsApp",
-        "hero.ctaSecondary": "Explore Kz menu",
+        "hero.ctaSecondary": "Explore menu",
         "hero.m1": "Luanda clients",
         "hero.m2": "Services from",
         "hero.m3": "Private care",
@@ -119,7 +119,7 @@ const I18N = {
         "ribbon.r4": "Multicaixa card & Bank Transfer",
         "menu.eyebrow": "Beauty menu",
         "menu.title": "Curate your <em>treatments.</em>",
-        "menu.sub": "Select one or more services to calculate your live Kz total and send a ready-made reservation on WhatsApp.",
+        "menu.sub": "Select one or more services to calculate your live total and send a ready-made reservation on WhatsApp.",
         "filter.all": "All",
         "filter.hair": "Hair",
         "filter.make": "Makeup",
@@ -196,21 +196,38 @@ const TREATMENTS = [
 ];
 
 const STAGE_ITEMS = [
-    { id: "brushing", price: "18.000 Kz", duration: "60 min", accent: "#b66858", tint: "rgba(182, 104, 88, 0.16)", image: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1200&q=82", pt: { badge: "Assinatura da casa", title: "Brushing & Gloss Capilar", desc: "Hidratação nutritiva, proteção térmica e movimento sedoso que dura dias." }, en: { badge: "House signature", title: "Blowout & Hair Gloss", desc: "Deep nutrition, heat protection, and silky movement that lasts for days." } },
-    { id: "make-soft", price: "28.000 Kz", duration: "75 min", accent: "#8b4a64", tint: "rgba(139, 74, 100, 0.16)", image: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=82", pt: { badge: "Eventos & Galas", title: "Maquilhagem Editorial", desc: "Pele radiante de alta fixação pensada para fotografar com perfeição." }, en: { badge: "Events & Galas", title: "Editorial Makeup", desc: "Long-wear luminous skin crafted to look effortless in person and on camera." } },
-    { id: "gel", price: "12.000 Kz", duration: "60 min", accent: "#a87d43", tint: "rgba(168, 125, 67, 0.16)", image: "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=1200&q=82", pt: { badge: "Nail Bar", title: "Manicure Gel Premium", desc: "Acabamento fino, elegante e resistente por até 3 semanas." }, en: { badge: "Nail Bar", title: "Premium Gel Manicure", desc: "Refined, sculpted finish with up to 3 weeks of glossy wear." } },
-    { id: "spa-capilar", price: "22.000 Kz", duration: "75 min", accent: "#4f7a65", tint: "rgba(79, 122, 101, 0.16)", image: "https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=1200&q=82", pt: { badge: "Bem-estar", title: "Ritual Spa Capilar", desc: "Terapia relaxante com óleos botânicos para devolver força e brilho." }, en: { badge: "Wellness", title: "Hair Spa Ritual", desc: "Botanical oil therapy designed to restore strength, softness, and shine." } },
+    { id: "brushing", priceAoa: 18000, duration: "60 min", accent: "#b66858", tint: "rgba(182, 104, 88, 0.16)", image: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1200&q=82", pt: { badge: "Assinatura da casa", title: "Brushing & Gloss Capilar", desc: "Hidratação nutritiva, proteção térmica e movimento sedoso que dura dias." }, en: { badge: "House signature", title: "Blowout & Hair Gloss", desc: "Deep nutrition, heat protection, and silky movement that lasts for days." } },
+    { id: "make-soft", priceAoa: 28000, duration: "75 min", accent: "#8b4a64", tint: "rgba(139, 74, 100, 0.16)", image: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=82", pt: { badge: "Eventos & Galas", title: "Maquilhagem Editorial", desc: "Pele radiante de alta fixação pensada para fotografar com perfeição." }, en: { badge: "Events & Galas", title: "Editorial Makeup", desc: "Long-wear luminous skin crafted to look effortless in person and on camera." } },
+    { id: "gel", priceAoa: 12000, duration: "60 min", accent: "#a87d43", tint: "rgba(168, 125, 67, 0.16)", image: "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=1200&q=82", pt: { badge: "Nail Bar", title: "Manicure Gel Premium", desc: "Acabamento fino, elegante e resistente por até 3 semanas." }, en: { badge: "Nail Bar", title: "Premium Gel Manicure", desc: "Refined, sculpted finish with up to 3 weeks of glossy wear." } },
+    { id: "spa-capilar", priceAoa: 22000, duration: "75 min", accent: "#4f7a65", tint: "rgba(79, 122, 101, 0.16)", image: "https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=1200&q=82", pt: { badge: "Bem-estar", title: "Ritual Spa Capilar", desc: "Terapia relaxante com óleos botânicos para devolver força e brilho." }, en: { badge: "Wellness", title: "Hair Spa Ritual", desc: "Botanical oil therapy designed to restore strength, softness, and shine." } },
 ];
+
+const CURRENCIES = {
+    AOA: { rate: 1, format: (v) => `${Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")} Kz` },
+    USD: { rate: 920, format: (v) => `$${Math.max(1, Math.round(v)).toLocaleString("en-US")}` },
+    EUR: { rate: 1000, format: (v) => `€${Math.max(1, Math.round(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")}` },
+    BRL: { rate: 160, format: (v) => `R$ ${Math.max(5, Math.round(v / 5) * 5).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")}` },
+};
 
 const selected = new Set(["brushing"]);
 let currentLang = "pt";
+let currentCurrency = "AOA";
+let manualCurrency = false;
 let activeStage = 0;
 let activeSlot = "a";
 let activeFilter = "all";
 let chosenTime = "11:30";
 
 function formatKz(n) {
-    return `${n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")} Kz`;
+    if (n === 0) return currentCurrency === "AOA" ? "0 Kz" : currentCurrency === "USD" ? "$0" : currentCurrency === "EUR" ? "€0" : "R$ 0";
+    const cfg = CURRENCIES[currentCurrency] || CURRENCIES.AOA;
+    return cfg.format(n / cfg.rate);
+}
+
+function updateMoneyNodes() {
+    document.querySelectorAll("[data-money-aoa]").forEach((el) => {
+        el.textContent = formatKz(Number(el.dataset.moneyAoa));
+    });
 }
 
 const stageCounter = document.getElementById("stage-counter");
@@ -234,7 +251,7 @@ function setStage(idx, swapImg = true) {
     stageBadge.textContent = copy.badge;
     stageTitle.textContent = copy.title;
     stageDesc.textContent = copy.desc;
-    stagePrice.textContent = item.price;
+    stagePrice.textContent = formatKz(item.priceAoa);
     stageDuration.textContent = item.duration;
 
     const current = activeSlot === "a" ? imgA : imgB;
@@ -315,7 +332,7 @@ function renderSummary() {
     const items = TREATMENTS.filter((t) => selected.has(t.id));
     if (!items.length) {
         summaryList.innerHTML = `<li><span>${dict.emptyList}</span></li>`;
-        summaryPrice.textContent = "0 Kz";
+        summaryPrice.textContent = formatKz(0);
         summaryDuration.textContent = "—";
         headerCount.hidden = true;
         return;
@@ -367,9 +384,25 @@ document.querySelectorAll(".slot-btn").forEach((btn) => {
     });
 });
 
-function setLanguage(lang) {
+function setCurrency(cur, isUserAction = false) {
+    if (!CURRENCIES[cur]) return;
+    currentCurrency = cur;
+    if (isUserAction) manualCurrency = true;
+    document.querySelectorAll("[data-currency-select]").forEach((sel) => { sel.value = cur; });
+    updateMoneyNodes();
+    renderMenu();
+    renderSummary();
+    setStage(activeStage, false);
+    try { localStorage.setItem("lumiere_currency", cur); } catch {}
+}
+
+function setLanguage(lang, isUserClick = false) {
     if (!I18N[lang]) return;
     currentLang = lang;
+    if (isUserClick) {
+        if (lang === "en" && currentCurrency === "AOA") setCurrency("USD", false);
+        else if (lang === "pt" && !manualCurrency && currentCurrency === "USD") setCurrency("AOA", false);
+    }
     const dict = I18N[lang];
     document.documentElement.lang = lang === "pt" ? "pt-AO" : "en";
     document.title = dict.pageTitle;
@@ -393,6 +426,7 @@ function setLanguage(lang) {
         btn.setAttribute("aria-pressed", String(on));
     });
 
+    updateMoneyNodes();
     renderMenu();
     renderSummary();
     setStage(activeStage, false);
@@ -401,7 +435,10 @@ function setLanguage(lang) {
 }
 
 document.querySelectorAll(".lang-btn").forEach((btn) => {
-    btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    btn.addEventListener("click", () => setLanguage(btn.dataset.lang, true));
+});
+document.querySelectorAll("[data-currency-select]").forEach((sel) => {
+    sel.addEventListener("change", () => setCurrency(sel.value, true));
 });
 
 const form = document.getElementById("booking-form");
@@ -475,8 +512,17 @@ document.querySelectorAll("[data-drawer-close]").forEach((el) => el.addEventList
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && mobileDrawer.classList.contains("is-open")) closeDrawer(); });
 
 try {
+    const params = new URLSearchParams(window.location.search);
+    const pLang = (params.get("lang") || "").toLowerCase();
+    const pCur = (params.get("cur") || "").toUpperCase();
     const saved = localStorage.getItem("lumiere_lang");
-    if (saved === "en" || saved === "pt") currentLang = saved;
+    const savedCur = localStorage.getItem("lumiere_currency");
+    if (pLang === "en" || pLang === "pt") currentLang = pLang;
+    else if (saved === "en" || saved === "pt") currentLang = saved;
+    if (CURRENCIES[pCur]) { currentCurrency = pCur; manualCurrency = true; }
+    else if (CURRENCIES[savedCur]) currentCurrency = savedCur;
+    else if (currentLang === "en") currentCurrency = "USD";
 } catch {}
 
-setLanguage(currentLang);
+setCurrency(currentCurrency, false);
+setLanguage(currentLang, false);
