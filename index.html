@@ -19,20 +19,25 @@
                 <span class="brand-mark" aria-hidden="true">L</span>
                 <span class="brand-text">
                     <strong>Lumière</strong>
-                    <small>Estúdio · Miramar</small>
+                    <small data-i18n="brand.sub">Estúdio · Miramar</small>
                 </span>
             </a>
 
             <nav class="main-nav" aria-label="Navegação principal">
-                <a href="#tratamentos">Tratamentos</a>
-                <a href="#especialistas">Especialistas</a>
-                <a href="#lookbook">Lookbook</a>
-                <a href="#reservar">Reservar</a>
+                <a href="#tratamentos" data-i18n="nav.treatments">Tratamentos</a>
+                <a href="#especialistas" data-i18n="nav.team">Especialistas</a>
+                <a href="#lookbook" data-i18n="nav.lookbook">Lookbook</a>
+                <a href="#reservar" data-i18n="nav.book">Reservar</a>
             </nav>
 
             <div class="header-actions">
+                <div class="lang-switch" role="group" aria-label="Idioma / Language">
+                    <button type="button" class="lang-btn is-active" data-lang="pt" aria-pressed="true">PT</button>
+                    <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+                </div>
+
                 <a class="btn-header" href="#reservar">
-                    <span>Reservar</span>
+                    <span data-i18n="header.cta">Reservar</span>
                     <span class="badge-count" id="header-count" hidden>0</span>
                 </a>
                 <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-drawer">
@@ -51,7 +56,7 @@
                 <span class="brand-mark" aria-hidden="true">L</span>
                 <span class="brand-text">
                     <strong>Lumière</strong>
-                    <small>Estúdio · Miramar</small>
+                    <small data-i18n="brand.sub">Estúdio · Miramar</small>
                 </span>
             </span>
             <button type="button" class="drawer-close" id="drawer-close" aria-label="Fechar menu">
@@ -59,13 +64,17 @@
             </button>
         </div>
         <nav class="drawer-nav">
-            <a href="#tratamentos" data-drawer-close>Tratamentos &amp; Kz</a>
-            <a href="#especialistas" data-drawer-close>Especialistas</a>
-            <a href="#lookbook" data-drawer-close>Lookbook</a>
-            <a href="#reservar" data-drawer-close>Reservar Horário</a>
+            <a href="#tratamentos" data-drawer-close data-i18n="drawer.treatments">Tratamentos &amp; Kz</a>
+            <a href="#especialistas" data-drawer-close data-i18n="nav.team">Especialistas</a>
+            <a href="#lookbook" data-drawer-close data-i18n="nav.lookbook">Lookbook</a>
+            <a href="#reservar" data-drawer-close data-i18n="drawer.book">Reservar Horário</a>
         </nav>
         <div class="drawer-foot">
-            <a class="btn btn-whatsapp btn-block" href="#reservar" data-drawer-close>Marcar no WhatsApp</a>
+            <div class="lang-switch lang-switch--drawer" role="group" aria-label="Idioma / Language">
+                <button type="button" class="lang-btn is-active" data-lang="pt" aria-pressed="true">PT</button>
+                <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+            </div>
+            <a class="btn btn-whatsapp btn-block" href="#reservar" data-drawer-close data-i18n="hero.ctaPrimary">Agendar no WhatsApp</a>
         </div>
     </aside>
 
@@ -76,35 +85,35 @@
                 <div class="hero-copy">
                     <div class="location-pill">
                         <span class="dot" aria-hidden="true"></span>
-                        <span>Miramar, Luanda · Terça a Domingo, 08h30 – 19h30</span>
+                        <span data-i18n="hero.pill">Miramar, Luanda · Terça a Domingo, 08h30 – 19h30</span>
                     </div>
 
-                    <h1>Beleza natural elevada a <em>ritual de luxo.</em></h1>
+                    <h1 data-i18n-html="hero.title">Beleza natural elevada a <em>ritual de luxo.</em></h1>
 
-                    <p class="hero-lead">
+                    <p class="hero-lead" data-i18n="hero.lead">
                         Um estúdio editorial dedicado ao cuidado capilar, maquilhagem luminosa e unhas de longa duração em Luanda. Monta o teu pacote em Kz e confirma a hora direto no WhatsApp.
                     </p>
 
                     <div class="hero-actions">
                         <a class="btn btn-whatsapp" href="#reservar">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.41ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.25c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.04-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
-                            <span>Agendar no WhatsApp</span>
+                            <span data-i18n="hero.ctaPrimary">Agendar no WhatsApp</span>
                         </a>
-                        <a class="btn btn-dark-outline" href="#tratamentos">Explorar menu em Kz</a>
+                        <a class="btn btn-dark-outline" href="#tratamentos" data-i18n="hero.ctaSecondary">Explorar menu em Kz</a>
                     </div>
 
                     <div class="hero-metrics">
                         <div>
                             <strong>1.200+</strong>
-                            <span>Clientes em Luanda</span>
+                            <span data-i18n="hero.m1">Clientes em Luanda</span>
                         </div>
                         <div>
                             <strong>10.000 Kz</strong>
-                            <span>Serviços desde</span>
+                            <span data-i18n="hero.m2">Serviços desde</span>
                         </div>
                         <div>
                             <strong>VIP</strong>
-                            <span>Atendimento exclusivo</span>
+                            <span data-i18n="hero.m3">Atendimento exclusivo</span>
                         </div>
                     </div>
                 </div>
@@ -131,25 +140,25 @@
                                 <h2 id="stage-title">Brushing &amp; Gloss Capilar</h2>
                                 <p id="stage-desc">Hidratação nutritiva, proteção térmica e movimento sedoso que dura dias.</p>
                             </div>
-                            <button type="button" class="stage-pick-btn" id="stage-pick-btn">Adicionar</button>
+                            <button type="button" class="stage-pick-btn" id="stage-pick-btn" data-i18n="stage.add">Adicionar</button>
                         </div>
 
                         <div class="stage-tabs" role="tablist" aria-label="Trocar tratamento em destaque">
                             <button type="button" class="stage-tab is-active" role="tab" aria-selected="true" data-stage="0">
                                 <span class="tab-dot" style="--dot:#b66858"></span>
-                                <span>Cabelo</span>
+                                <span data-i18n="stage.t0">Cabelo</span>
                             </button>
                             <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="1">
                                 <span class="tab-dot" style="--dot:#8b4a64"></span>
-                                <span>Make</span>
+                                <span data-i18n="stage.t1">Make</span>
                             </button>
                             <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="2">
                                 <span class="tab-dot" style="--dot:#a87d43"></span>
-                                <span>Unhas</span>
+                                <span data-i18n="stage.t2">Unhas</span>
                             </button>
                             <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="3">
                                 <span class="tab-dot" style="--dot:#4f7a65"></span>
-                                <span>Spa Capilar</span>
+                                <span data-i18n="stage.t3">Spa Capilar</span>
                             </button>
                         </div>
                     </div>
@@ -159,10 +168,10 @@
 
         <section class="ribbon-strip" aria-label="Padrão Lumière">
             <div class="container ribbon-grid">
-                <p>Produtos internacionais certificados</p>
-                <p>Espaço privado para noivas e eventos</p>
-                <p>Pontualidade e higiene rigorosa</p>
-                <p>Multicaixa, TPA &amp; Transferência</p>
+                <p data-i18n="ribbon.r1">Produtos internacionais certificados</p>
+                <p data-i18n="ribbon.r2">Espaço privado para noivas e eventos</p>
+                <p data-i18n="ribbon.r3">Pontualidade e higiene rigorosa</p>
+                <p data-i18n="ribbon.r4">Multicaixa, TPA &amp; Transferência</p>
             </div>
         </section>
 
@@ -170,18 +179,18 @@
             <div class="container">
                 <div class="section-head">
                     <div>
-                        <p class="eyebrow">Menu de beleza</p>
-                        <h2>Escolhe os teus <em>tratamentos.</em></h2>
+                        <p class="eyebrow" data-i18n="menu.eyebrow">Menu de beleza</p>
+                        <h2 data-i18n-html="menu.title">Escolhe os teus <em>tratamentos.</em></h2>
                     </div>
-                    <p class="section-sub">Seleciona um ou vários serviços para calcular o valor em Kz na hora e enviar a reserva pronta pelo WhatsApp.</p>
+                    <p class="section-sub" data-i18n="menu.sub">Seleciona um ou vários serviços para calcular o valor em Kz na hora e enviar a reserva pronta pelo WhatsApp.</p>
                 </div>
 
                 <div class="filter-pills" role="toolbar" aria-label="Filtrar tratamentos">
-                    <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Todos</button>
-                    <button type="button" class="filter-btn" data-filter="cabelo" aria-pressed="false">Cabelo</button>
-                    <button type="button" class="filter-btn" data-filter="make" aria-pressed="false">Maquilhagem</button>
-                    <button type="button" class="filter-btn" data-filter="unhas" aria-pressed="false">Unhas</button>
-                    <button type="button" class="filter-btn" data-filter="spa" aria-pressed="false">Spa &amp; Pacotes</button>
+                    <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true" data-i18n="filter.all">Todos</button>
+                    <button type="button" class="filter-btn" data-filter="cabelo" aria-pressed="false" data-i18n="filter.hair">Cabelo</button>
+                    <button type="button" class="filter-btn" data-filter="make" aria-pressed="false" data-i18n="filter.make">Maquilhagem</button>
+                    <button type="button" class="filter-btn" data-filter="unhas" aria-pressed="false" data-i18n="filter.nails">Unhas</button>
+                    <button type="button" class="filter-btn" data-filter="spa" aria-pressed="false" data-i18n="filter.spa">Spa &amp; Pacotes</button>
                 </div>
 
                 <div class="menu-grid" id="menu-grid"></div>
@@ -192,10 +201,10 @@
             <div class="container">
                 <div class="section-head">
                     <div>
-                        <p class="eyebrow">Equipa de artistas</p>
-                        <h2>Mãos que entendem o <em>teu estilo.</em></h2>
+                        <p class="eyebrow" data-i18n="team.eyebrow">Equipa de artistas</p>
+                        <h2 data-i18n-html="team.title">Mãos que entendem o <em>teu estilo.</em></h2>
                     </div>
-                    <p class="section-sub">Especialistas dedicadas a realçar a beleza natural com técnicas atualizadas e atendimento acolhedor.</p>
+                    <p class="section-sub" data-i18n="team.sub">Especialistas dedicadas a realçar a beleza natural com técnicas atualizadas e atendimento acolhedor.</p>
                 </div>
 
                 <div class="team-grid">
@@ -204,10 +213,10 @@
                             <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=80" alt="Inês Almeida, Diretora Criativa e Hairstylist" loading="lazy">
                         </div>
                         <div class="team-body">
-                            <span>Diretora Criativa · Cabelo</span>
+                            <span data-i18n="team.s1Role">Diretora Criativa · Cabelo</span>
                             <h3>Inês Almeida</h3>
-                            <p>Especialista em tratamentos de reconstrução, aplicação de laces e penteados para eventos.</p>
-                            <button type="button" class="pick-specialist" data-pick="Inês Almeida">Reservar com Inês →</button>
+                            <p data-i18n="team.s1Desc">Especialista em tratamentos de reconstrução, aplicação de laces e penteados para eventos.</p>
+                            <button type="button" class="pick-specialist" data-pick="Inês Almeida" data-i18n="team.s1Cta">Reservar com Inês →</button>
                         </div>
                     </article>
 
@@ -216,10 +225,10 @@
                             <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80" alt="Carla Nogueira, Maquilhadora Editorial" loading="lazy">
                         </div>
                         <div class="team-body">
-                            <span>Makeup Artist</span>
+                            <span data-i18n="team.s2Role">Makeup Artist</span>
                             <h3>Carla Nogueira</h3>
-                            <p>Pele luminosa de alta duração, noivas, galas e maquilhagem soft glam para pele negra e morena.</p>
-                            <button type="button" class="pick-specialist" data-pick="Carla Nogueira">Reservar com Carla →</button>
+                            <p data-i18n="team.s2Desc">Pele luminosa de alta duração, noivas, galas e maquilhagem soft glam para pele negra e morena.</p>
+                            <button type="button" class="pick-specialist" data-pick="Carla Nogueira" data-i18n="team.s2Cta">Reservar com Carla →</button>
                         </div>
                     </article>
 
@@ -228,10 +237,10 @@
                             <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" alt="Mónica Baptista, Nail Designer e Spa" loading="lazy">
                         </div>
                         <div class="team-body">
-                            <span>Nail Designer &amp; Spa</span>
+                            <span data-i18n="team.s3Role">Nail Designer &amp; Spa</span>
                             <h3>Mónica Baptista</h3>
-                            <p>Alongamento em gel fino, nail art minimalista e pedicure spa relaxante.</p>
-                            <button type="button" class="pick-specialist" data-pick="Mónica Baptista">Reservar com Mónica →</button>
+                            <p data-i18n="team.s3Desc">Alongamento em gel fino, nail art minimalista e pedicure spa relaxante.</p>
+                            <button type="button" class="pick-specialist" data-pick="Mónica Baptista" data-i18n="team.s3Cta">Reservar com Mónica →</button>
                         </div>
                     </article>
                 </div>
@@ -242,24 +251,24 @@
             <div class="container">
                 <div class="section-head">
                     <div>
-                        <p class="eyebrow">Lookbook &amp; Ambiente</p>
-                        <h2>Cada detalhe pensado para <em>te fazer relaxar.</em></h2>
+                        <p class="eyebrow" data-i18n="look.eyebrow">Lookbook &amp; Ambiente</p>
+                        <h2 data-i18n-html="look.title">Cada detalhe pensado para <em>te fazer relaxar.</em></h2>
                     </div>
-                    <p class="section-sub">Luz natural, chá aromático e acabamentos de revista no coração do Miramar.</p>
+                    <p class="section-sub" data-i18n="look.sub">Luz natural, chá aromático e acabamentos de revista no coração do Miramar.</p>
                 </div>
 
                 <div class="lookbook-grid">
                     <figure class="look-tall">
                         <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=82" alt="Espaço elegante do Lumière Estúdio" loading="lazy">
-                        <figcaption>Estúdio Miramar</figcaption>
+                        <figcaption data-i18n="look.c1">Estúdio Miramar</figcaption>
                     </figure>
                     <figure>
                         <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=900&q=80" alt="Cuidado capilar premium" loading="lazy">
-                        <figcaption>Brilho &amp; Nutrição</figcaption>
+                        <figcaption data-i18n="look.c2">Brilho &amp; Nutrição</figcaption>
                     </figure>
                     <figure>
                         <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=900&q=80" alt="Manicure e cuidados de pele" loading="lazy">
-                        <figcaption>Nail Bar Editorial</figcaption>
+                        <figcaption data-i18n="look.c3">Nail Bar Editorial</figcaption>
                     </figure>
                 </div>
             </div>
@@ -268,23 +277,23 @@
         <section class="section booking-section" id="reservar">
             <div class="container booking-grid">
                 <div class="booking-left">
-                    <p class="eyebrow">Marcação VIP</p>
-                    <h2>Reserva o teu momento <em>em segundos.</em></h2>
-                    <p class="booking-lead">Revê os tratamentos escolhidos, indica o melhor dia e horário e envia diretamente para o nosso WhatsApp.</p>
+                    <p class="eyebrow" data-i18n="book.eyebrow">Marcação VIP</p>
+                    <h2 data-i18n-html="book.title">Reserva o teu momento <em>em segundos.</em></h2>
+                    <p class="booking-lead" data-i18n="book.lead">Revê os tratamentos escolhidos, indica o melhor dia e horário e envia diretamente para o nosso WhatsApp.</p>
 
                     <div class="summary-card">
                         <div class="summary-head">
-                            <span>Tratamentos selecionados</span>
-                            <button type="button" id="clear-all">Limpar</button>
+                            <span data-i18n="book.selectedTitle">Tratamentos selecionados</span>
+                            <button type="button" id="clear-all" data-i18n="book.clear">Limpar</button>
                         </div>
                         <ul class="summary-list" id="summary-list"></ul>
                         <div class="summary-totals">
                             <div>
-                                <small>Duração média</small>
+                                <small data-i18n="book.duration">Duração média</small>
                                 <strong id="summary-duration">60 min</strong>
                             </div>
                             <div class="summary-price">
-                                <small>Total estimado</small>
+                                <small data-i18n="book.total">Total estimado</small>
                                 <strong id="summary-price">18.000 Kz</strong>
                             </div>
                         </div>
@@ -293,40 +302,40 @@
                     <div class="address-card">
                         <strong>Lumière Estúdio · Luanda</strong>
                         <p>Rua Fernão de Sousa, Miramar — Luanda, Angola</p>
-                        <p>Terça a Domingo: 08h30 – 19h30</p>
+                        <p data-i18n="book.hours">Terça a Domingo: 08h30 – 19h30</p>
                     </div>
                 </div>
 
                 <form class="booking-form" id="booking-form" novalidate>
                     <div class="field">
-                        <label for="guest-name">O teu nome</label>
-                        <input id="guest-name" type="text" name="name" placeholder="Ex.: Ana Paula" required autocomplete="name">
+                        <label for="guest-name" data-i18n="form.name">O teu nome</label>
+                        <input id="guest-name" type="text" name="name" placeholder="Ex.: Ana Paula" data-i18n-placeholder="form.namePh" required autocomplete="name">
                     </div>
 
                     <div class="two-col">
                         <div class="field">
-                            <label for="specialist-select">Especialista</label>
+                            <label for="specialist-select" data-i18n="form.specialist">Especialista</label>
                             <select id="specialist-select" name="specialist">
-                                <option value="Primeira disponível">Primeira disponível</option>
-                                <option value="Inês Almeida">Inês Almeida (Cabelo)</option>
-                                <option value="Carla Nogueira">Carla Nogueira (Maquilhagem)</option>
-                                <option value="Mónica Baptista">Mónica Baptista (Unhas &amp; Spa)</option>
+                                <option value="Primeira disponível" data-i18n="form.anySpec">Primeira disponível</option>
+                                <option value="Inês Almeida">Inês Almeida</option>
+                                <option value="Carla Nogueira">Carla Nogueira</option>
+                                <option value="Mónica Baptista">Mónica Baptista</option>
                             </select>
                         </div>
                         <div class="field">
-                            <label for="booking-day">Dia desejado</label>
+                            <label for="booking-day" data-i18n="form.day">Dia desejado</label>
                             <select id="booking-day" name="day">
-                                <option value="Hoje">Hoje</option>
-                                <option value="Amanhã">Amanhã</option>
-                                <option value="Sexta-feira">Sexta-feira</option>
-                                <option value="Sábado">Sábado</option>
-                                <option value="Domingo">Domingo</option>
+                                <option value="Hoje" data-i18n="form.d0">Hoje</option>
+                                <option value="Amanhã" data-i18n="form.d1">Amanhã</option>
+                                <option value="Sexta-feira" data-i18n="form.d2">Sexta-feira</option>
+                                <option value="Sábado" data-i18n="form.d3">Sábado</option>
+                                <option value="Domingo" data-i18n="form.d4">Domingo</option>
                             </select>
                         </div>
                     </div>
 
                     <div class="field">
-                        <span class="field-title">Horário preferido</span>
+                        <span class="field-title" data-i18n="form.time">Horário preferido</span>
                         <div class="slot-grid" id="slot-grid">
                             <button type="button" class="slot-btn" data-time="09:00">09:00</button>
                             <button type="button" class="slot-btn is-active" data-time="11:30">11:30</button>
@@ -337,15 +346,15 @@
                     </div>
 
                     <div class="field">
-                        <label for="guest-notes">Notas ou ocasião (opcional)</label>
-                        <input id="guest-notes" type="text" name="notes" placeholder="Ex.: Casamento ao sábado, prefiro tons neutros...">
+                        <label for="guest-notes" data-i18n="form.notes">Notas ou ocasião (opcional)</label>
+                        <input id="guest-notes" type="text" name="notes" placeholder="Ex.: Casamento ao sábado, prefiro tons neutros..." data-i18n-placeholder="form.notesPh">
                     </div>
 
                     <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
 
                     <button type="submit" class="btn btn-whatsapp btn-block">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.41ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.25c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.04-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
-                        <span>Confirmar Reserva no WhatsApp</span>
+                        <span data-i18n="form.submit">Confirmar Reserva no WhatsApp</span>
                     </button>
                 </form>
             </div>
@@ -355,7 +364,7 @@
     <footer class="site-footer">
         <div class="container footer-inner">
             <p><strong>Lumière Estúdio de Beleza</strong> · Miramar, Luanda</p>
-            <span>Demo criada por <a href="https://clutchjcs26.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Clutch.jcs Solutions</a> · WhatsApp +244 959 863 822</span>
+            <span><span data-i18n="footer.by">Demo criada por</span> <a href="https://clutchjcs26.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Clutch.jcs Solutions</a> · WhatsApp +244 959 863 822</span>
         </div>
     </footer>
 
