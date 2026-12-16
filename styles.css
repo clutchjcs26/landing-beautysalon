@@ -126,20 +126,22 @@ body.lang-switched .mask-inner { transform: translateY(0); animation: langFade 2
 .cat-tab { padding: 9px 16px; border: 1px solid var(--hairline-dark); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--ink-muted); transition: all 200ms ease; }
 .cat-tab.is-active { background: var(--velvet); border-color: var(--velvet); color: var(--ink-light); }
 
-.ritual-editorial-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--hairline-dark); border-left: 1px solid var(--hairline-dark); }
+.ritual-editorial-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .ritual-tile {
-    text-align: left; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 18px; align-items: center;
-    padding: 22px; background: #fffdf9; border-right: 1px solid var(--hairline-dark); border-bottom: 1px solid var(--hairline-dark);
-    transition: background-color 220ms ease;
+    text-align: left; display: flex; flex-direction: column; overflow: hidden;
+    padding: 0; background: #fffdf9; border: 1px solid var(--hairline-dark);
+    transition: background-color 220ms ease, border-color 220ms ease, transform 280ms var(--ease-soft), box-shadow 280ms ease;
 }
 .ritual-tile.is-hidden { display: none; }
-.ritual-tile:hover { background: var(--silk-alt); }
-.ritual-tile.is-selected { background: rgba(140, 63, 77, 0.08); box-shadow: inset 3px 0 0 var(--accent-dark); }
-.rt-thumb { width: 96px; height: 96px; object-fit: cover; border: 1px solid var(--hairline-dark); }
-.rt-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-dark); }
-.rt-body h3 { font-family: var(--font-serif); font-size: 26px; font-weight: 600; line-height: 1.05; margin: 0 0 6px; color: var(--ink-dark); }
-.rt-body p { margin: 0 0 12px; font-size: 13.5px; color: var(--ink-muted); line-height: 1.5; }
-.rt-foot { display: flex; justify-content: space-between; align-items: center; }
+.ritual-tile:hover { background: var(--silk-alt); border-color: var(--accent-dark); transform: translateY(-4px); box-shadow: 0 20px 44px rgba(29, 20, 20, 0.08); }
+.ritual-tile.is-selected { background: rgba(140, 63, 77, 0.07); border-color: var(--accent-dark); box-shadow: inset 0 3px 0 var(--accent-dark); }
+.rt-thumb { width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; border-bottom: 1px solid var(--hairline-dark); transition: transform 560ms var(--ease-soft); }
+.ritual-tile:hover .rt-thumb { transform: scale(1.04); }
+.rt-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+.rt-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-dark); }
+.rt-body h3 { font-family: var(--font-serif); font-size: 26px; font-weight: 600; line-height: 1.06; margin: 0 0 8px; color: var(--ink-dark); }
+.rt-body p { margin: 0 0 16px; font-size: 13.5px; color: var(--ink-muted); line-height: 1.55; }
+.rt-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--hairline-dark); display: flex; justify-content: space-between; align-items: center; }
 .rt-price { font-size: 15.5px; font-weight: 800; color: var(--ink-dark); }
 .rt-pill { padding: 4px 11px; border: 1px solid rgba(29,20,20,0.28); font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
 .ritual-tile.is-selected .rt-pill { background: var(--velvet); border-color: var(--velvet); color: var(--ink-light); }
@@ -231,7 +233,8 @@ section[id] { scroll-margin-top: 76px; }
 @media (max-width: 1040px) {
     .main-nav, .header-cta { display: none; }
     .menu-toggle { display: inline-flex; }
-    .ritual-editorial-grid, .atelier-spread-grid, .atelier-grid { grid-template-columns: minmax(0, 1fr); }
+    .ritual-editorial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .atelier-spread-grid, .atelier-grid { grid-template-columns: minmax(0, 1fr); }
     .artists-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
@@ -250,8 +253,8 @@ section[id] { scroll-margin-top: 76px; }
     .menu-toggle { width: 34px; height: 34px; padding: 0 7px; }
     .magazine-actions { flex-direction: column; }
     .magazine-actions .btn { width: 100%; }
-    .ritual-tile { grid-template-columns: 74px minmax(0, 1fr); gap: 14px; padding: 16px; }
-    .rt-thumb { width: 74px; height: 74px; }
+    .ritual-editorial-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .rt-body { padding: 16px; }
     .artists-grid, .field-row { grid-template-columns: minmax(0, 1fr); }
     .btn { white-space: normal; text-align: center; padding: 12px 16px; line-height: 1.25; }
     .spread-visual { padding-right: 16px; padding-bottom: 36px; }
