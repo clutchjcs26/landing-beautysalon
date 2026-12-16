@@ -202,13 +202,16 @@ function renderLedger() {
     });
 
     const chosen = TREATMENTS.filter((t) => selectedIds.has(t.id));
-    const totalAoa = chosen.reduce((a, t) => a + t.priceAoa, 0);
+    const c = CURRENCIES[currentCur];
+    const totalConverted = chosen.reduce((a, t) => a + Math.round(t.priceAoa * c.rate), 0);
+    const totalText = c.fmt(totalConverted);
     document.getElementById("summary-count").textContent = `${chosen.length} ${chosen.length === 1 ? dict.itemSingular : dict.itemPlural}`;
-    document.getElementById("summary-total").textContent = formatPrice(totalAoa);
-    document.getElementById("ticket-total").textContent = formatPrice(totalAoa);
+    document.getElementById("summary-total").textContent = totalText;
+    document.getElementById("ticket-total").textContent = totalText;
     document.getElementById("ticket-list").innerHTML = chosen.length
         ? chosen.map((t) => `<li><span>${t[currentLang].name} (${t.dur})</span><strong>${formatPrice(t.priceAoa)}</strong></li>`).join("")
         : `<li><span>${dict.errEmpty}</span></li>`;
+    if (typeof updateFloatingBar === "function") updateFloatingBar();
 }
 
 document.querySelectorAll(".cat-tab").forEach((tab) => {
@@ -271,9 +274,10 @@ bookingForm.addEventListener("submit", (e) => {
     formStatus.classList.remove("is-error");
     if (!name) { formStatus.textContent = dict.errName; formStatus.classList.add("is-error"); return; }
     if (!chosen.length) { formStatus.textContent = dict.errEmpty; formStatus.classList.add("is-error"); return; }
-    const totalAoa = chosen.reduce((a, t) => a + t.priceAoa, 0);
+    const c = CURRENCIES[currentCur];
+    const totalConverted = chosen.reduce((a, t) => a + Math.round(t.priceAoa * c.rate), 0);
     const itemsText = chosen.map((t) => `• ${t[currentLang].name} (${formatPrice(t.priceAoa)})`).join("\n");
-    const msg = `${dict.waHead}\n\n${dict.waName}: ${name}\n${dict.waArtist}: ${bookingForm.elements.artist.value}\n${dict.waWhen}: ${bookingForm.elements.day.value} · ${bookingForm.elements.time.value}\n\n${dict.waItems}:\n${itemsText}\n\n${dict.waTotal}: ${formatPrice(totalAoa)}`;
+    const msg = `${dict.waHead}\n\n${dict.waName}: ${name}\n${dict.waArtist}: ${bookingForm.elements.artist.value}\n${dict.waWhen}: ${bookingForm.elements.day.value} · ${bookingForm.elements.time.value}\n\n${dict.waItems}:\n${itemsText}\n\n${dict.waTotal}: ${c.fmt(totalConverted)}`;
     formStatus.textContent = dict.okWa;
     window.open(`https://wa.me/244959863822?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
 });
@@ -301,8 +305,8 @@ function revealUpToTarget(hash) {
 function updateFloatingBar() {
     if (!floatingBar) return;
     const pastHero = window.scrollY > Math.min(360, window.innerHeight * 0.5);
-    const inBooking = bookingSec ? bookingSec.getBoundingClientRect().top < window.innerHeight * 0.72 : false;
-    floatingBar.classList.toggle("is-shown", pastHero && !inBooking);
+    const inBooking = bookingSec ? bookingSec.getBoundingClientRect().top < window.innerHeight * 0.85 : false;
+    floatingBar.classList.toggle("is-shown", pastHero && !inBooking && selectedIds.size > 0);
 }
 window.addEventListener("scroll", () => {
     const st = window.scrollY;
@@ -340,6 +344,7 @@ document.querySelectorAll("[data-drawer-close]").forEach((el) => {
     });
 });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && mobileDrawer.classList.contains("is-open")) closeDrawer(); });
+window.addEventListener("resize", () => { if (window.innerWidth > 1040 && mobileDrawer.classList.contains("is-open")) closeDrawer(); });
 
 setCurrency(currentCur);
 setLanguage(currentLang);
@@ -362,6 +367,13 @@ updateFloatingBar();
         if (a.hasAttribute("data-drawer-close")) return;
         a.addEventListener("click", (e) => {
             const hash = a.getAttribute("href");
+            if (hash === "#top" || hash === "#hero") {
+                e.preventDefault();
+                if (lenis) lenis.scrollTo(0, { duration: 1.0 });
+                else window.scrollTo({ top: 0, behavior: "smooth" });
+                history.replaceState(null, "", "#hero");
+                return;
+            }
             const target = hash && hash !== "#" ? document.querySelector(hash) : null;
             if (target) {
                 revealUpToTarget(hash);
