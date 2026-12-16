@@ -4,17 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Lumière Estúdio — Salão de beleza editorial em Luanda. Cabelo, maquilhagem, nail bar e reserva VIP no WhatsApp.">
-    <meta name="theme-color" content="#241118">
+    <meta name="theme-color" content="#f8f3ec">
     <title>Lumière Estúdio — Beleza Editorial · Luanda</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232c151e' stroke='%23e8a998' stroke-width='2.5'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='32' fill='%23faf6f0'%3EL%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f8f3ec' stroke='%238c3f4d' stroke-width='2.5'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='32' fill='%23221017'%3EL%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-    <div class="custom-cursor" id="custom-cursor" aria-hidden="true"><span class="cursor-label" id="cursor-label"></span></div>
 
     <header class="site-header" id="top">
         <div class="header-inner">
@@ -44,7 +43,7 @@
                     <button type="button" class="lang-btn is-active" data-lang="pt" aria-pressed="true">PT</button>
                     <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
                 </div>
-                <a class="header-cta magnetic" href="#reservar" data-i18n="header.cta">Reservar ↗</a>
+                <a class="header-cta" href="#reservar" data-i18n="header.cta">Reservar ↗</a>
                 <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-drawer">
                     <span></span><span></span>
                 </button>
@@ -79,184 +78,94 @@
                     <option value="BRL">R$</option>
                 </select>
             </div>
-            <a class="btn btn-blush btn-block" href="#reservar" data-drawer-close data-i18n="header.ctaMobile">Reservar no WhatsApp</a>
+            <a class="btn btn-velvet btn-block" href="#reservar" data-drawer-close data-i18n="header.ctaMobile">Reservar no WhatsApp</a>
         </div>
     </aside>
 
     <main>
-        <!-- ACT 01: FULL-BLEED COLOR-MORPHING VELVET EDITORIAL HERO -->
-        <section class="hero-stage" id="hero">
-            <div class="hero-atmosphere" aria-hidden="true"></div>
-            <div class="hero-giant-layer" id="hero-giant-layer" aria-hidden="true">
-                <span class="hero-giant-word" id="hero-giant-word">LUMIÈRE</span>
-            </div>
-
-            <div class="container hero-shell">
-                <div class="hero-top-meta">
-                    <span class="live-indicator"><i aria-hidden="true"></i><span data-i18n="hero.status">Alvalade &amp; Talatona · Ter–Sáb 08h30–20h</span></span>
-                    <span class="hero-index" id="hero-index">01 / 04 — ASSINATURA</span>
+        <!-- =========================================================
+             ACT 01: LUMINOUS PARISIAN VOGUE MAGAZINE COVER HERO (LIGHT SILK!)
+             ========================================================= -->
+        <section class="magazine-hero" id="hero">
+            <div class="container magazine-shell">
+                <div class="masthead-meta">
+                    <span data-i18n="hero.issue">EDIÇÃO 2026 · ALVALADE &amp; TALATONA</span>
+                    <span data-i18n="hero.hours">TER–SÁB · 08H30–20H00 · HORA MARCADA</span>
                 </div>
 
-                <div class="hero-editorial-grid">
-                    <div class="hero-headline-col">
-                        <h1 class="display-title" data-i18n-html="hero.title">
-                            <span class="mask-line"><span class="mask-inner">Beleza editorial,</span></span>
-                            <span class="mask-line"><span class="mask-inner"><em>leveza em cada</em></span></span>
-                            <span class="mask-line"><span class="mask-inner">ritual de cuidado.</span></span>
-                        </h1>
-                        <p class="hero-statement" data-i18n="hero.lead">
-                            Cabelo sedoso, maquilhagem luminosa e nail bar de precisão num atelier pensado como uma pausa de luxo — com pacote VIP calculado ao segundo no WhatsApp.
-                        </p>
-                        <div class="hero-cta-row">
-                            <a class="btn btn-blush magnetic" href="#reservar" data-cursor="RESERVAR">
-                                <span data-i18n="hero.ctaPrimary">Reservar Experiência</span>
-                                <span aria-hidden="true">→</span>
-                            </a>
-                            <a class="btn btn-ghost-light magnetic" href="#tratamentos" data-cursor="CARTA" data-i18n="hero.ctaSecondary">Explorar Carta</a>
-                        </div>
-                    </div>
-
-                    <div class="hero-visual-col">
-                        <div class="visual-frame" id="visual-frame" data-cursor="EXPLORAR">
-                            <img class="hero-slide is-active" id="hero-slide-a" src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1200&q=82" alt="Brushing e gloss capilar no Lumière Estúdio">
-                            <img class="hero-slide" id="hero-slide-b" src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=82" alt="" aria-hidden="true">
-                            <div class="visual-frame-vignette" aria-hidden="true"></div>
-                        </div>
-
-                        <aside class="hero-dossier" aria-label="Destaque editorial">
-                            <div class="dossier-meta">
-                                <span id="dossier-tag">Assinatura da casa</span>
-                                <span id="dossier-dur">60 min</span>
-                            </div>
-                            <h2 id="dossier-title">Brushing &amp; Gloss Capilar</h2>
-                            <p id="dossier-desc">Hidratação nutritiva, proteção térmica e movimento sedoso que dura dias.</p>
-                            <div class="dossier-foot">
-                                <strong class="dossier-price" id="dossier-price">18.000 Kz</strong>
-                                <button type="button" class="dossier-cta" id="dossier-add" data-cursor="+ ADICIONAR">
-                                    <span data-i18n="stage.add">Adicionar à reserva</span>
-                                    <span aria-hidden="true">+</span>
-                                </button>
-                            </div>
-                        </aside>
+                <div class="magazine-center-head">
+                    <p class="magazine-kicker" data-i18n="hero.kicker">HAUTE COIFFURE · MAKEUP · NAIL BAR</p>
+                    <h1 class="magazine-title" data-i18n-html="hero.title">
+                        <span class="mask-line"><span class="mask-inner">Beleza editorial,</span></span>
+                        <span class="mask-line"><span class="mask-inner"><em>leveza em seda.</em></span></span>
+                    </h1>
+                    <p class="magazine-lead" data-i18n="hero.lead">
+                        Um refúgio luminoso para cabelo sedoso, maquilhagem de alta fixação e manicure escultural — monta o teu pacote VIP e confirma em segundos no WhatsApp.
+                    </p>
+                    <div class="magazine-actions">
+                        <a class="btn btn-velvet" href="#tratamentos" data-i18n="hero.ctaPrimary">Montar Pacote VIP</a>
+                        <a class="btn btn-silk-outline" href="#reservar" data-i18n="hero.ctaSecondary">Reservar Hora →</a>
                     </div>
                 </div>
 
-                <div class="universe-bar">
-                    <div class="orb-switcher" role="tablist" aria-label="Trocar ritual em destaque">
-                        <button type="button" class="orb-item is-active" role="tab" aria-selected="true" data-stage="0">
-                            <span class="orb-thumb"><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=240&q=75" alt=""></span>
-                            <span class="orb-meta"><small>01</small><strong data-i18n="stage.t0">Cabelo</strong></span>
-                        </button>
-                        <button type="button" class="orb-item" role="tab" aria-selected="false" data-stage="1">
-                            <span class="orb-thumb"><img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=240&q=75" alt=""></span>
-                            <span class="orb-meta"><small>02</small><strong data-i18n="stage.t1">Make</strong></span>
-                        </button>
-                        <button type="button" class="orb-item" role="tab" aria-selected="false" data-stage="2">
-                            <span class="orb-thumb"><img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=240&q=75" alt=""></span>
-                            <span class="orb-meta"><small>03</small><strong data-i18n="stage.t2">Nail Bar</strong></span>
-                        </button>
-                        <button type="button" class="orb-item" role="tab" aria-selected="false" data-stage="3">
-                            <span class="orb-thumb"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=240&q=75" alt=""></span>
-                            <span class="orb-meta"><small>04</small><strong data-i18n="stage.t3">Spa Capilar</strong></span>
-                        </button>
-                    </div>
-                    <div class="scroll-cue" aria-hidden="true">
-                        <span data-i18n="hero.scroll">Scroll para explorar</span>
-                        <span class="scroll-line"></span>
-                    </div>
+                <!-- Asymmetric 3-Frame Editorial Triptych with Soft Opposing Parallax -->
+                <div class="triptych-grid">
+                    <figure class="triptych-item triptych-item--left" data-soft-parallax="-22">
+                        <div class="triptych-frame"><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=900&q=85" alt="Brushing e gloss capilar"></div>
+                        <figcaption data-i18n="trip.c1">01 · Brushing &amp; Gloss</figcaption>
+                    </figure>
+                    <figure class="triptych-item triptych-item--center" data-soft-parallax="18">
+                        <div class="triptych-frame"><img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1000&q=85" alt="Maquilhagem editorial luminosa"></div>
+                        <figcaption data-i18n="trip.c2">02 · Maquilhagem Editorial</figcaption>
+                    </figure>
+                    <figure class="triptych-item triptych-item--right" data-soft-parallax="-16">
+                        <div class="triptych-frame"><img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=900&q=85" alt="Nail bar escultural"></div>
+                        <figcaption data-i18n="trip.c3">03 · Nail Bar &amp; Spa</figcaption>
+                    </figure>
                 </div>
             </div>
         </section>
 
-        <!-- KINETIC EDITORIAL MARQUEE (WARM SILK BAND) -->
-        <section class="marquee-band" aria-label="Pilares Lumière">
-            <div class="marquee-track">
-                <div class="marquee-group" data-i18n-html="marquee.text">
-                    <span>HAUTE COIFFURE &amp; GLOSS</span><i>✦</i>
-                    <span>MAQUILHAGEM EDITORIAL</span><i>✦</i>
-                    <span>NAIL BAR ESCULTURAL</span><i>✦</i>
-                    <span>NOIVAS &amp; EVENTOS VIP</span><i>✦</i>
-                </div>
-                <div class="marquee-group" aria-hidden="true" data-i18n-html="marquee.text">
-                    <span>HAUTE COIFFURE &amp; GLOSS</span><i>✦</i>
-                    <span>MAQUILHAGEM EDITORIAL</span><i>✦</i>
-                    <span>NAIL BAR ESCULTURAL</span><i>✦</i>
-                    <span>NOIVAS &amp; EVENTOS VIP</span><i>✦</i>
-                </div>
-            </div>
-        </section>
-
-        <!-- ACT 02: WARM ALABASTER INTERACTIVE TREATMENT MENU -->
+        <!-- ACT 02: INTERACTIVE VIP RITUAL MENU WITH CATEGORY TABS -->
         <section class="silk-menu-section" id="tratamentos">
             <div class="container">
                 <div class="section-head reveal">
                     <div>
                         <p class="eyebrow" data-i18n="menu.eyebrow">Carta de Beleza · Monte o seu Pacote</p>
-                        <h2 data-i18n-html="menu.title">Combina os teus rituais,<br><em>o valor atualiza na hora.</em></h2>
+                        <h2 data-i18n-html="menu.title">Combina os teus rituais,<br><em>o valor atualiza com suavidade.</em></h2>
                     </div>
-                    <p class="head-note" data-i18n="menu.lead">Seleciona um ou vários cuidados para compor a tua sessão VIP e enviar tudo pronto no WhatsApp.</p>
+                    <div class="cat-tabs" role="toolbar" aria-label="Filtrar tratamentos">
+                        <button type="button" class="cat-tab is-active" data-cat="all" aria-pressed="true" data-i18n="cat.all">Todos</button>
+                        <button type="button" class="cat-tab" data-cat="hair" aria-pressed="false" data-i18n="cat.hair">Cabelo &amp; Spa</button>
+                        <button type="button" class="cat-tab" data-cat="beauty" aria-pressed="false" data-i18n="cat.beauty">Make, Unhas &amp; Noivas</button>
+                    </div>
                 </div>
 
-                <div class="ledger-split">
-                    <div class="ledger-preview-col">
-                        <div class="ledger-sticky">
-                            <div class="preview-frame" id="ledger-preview-frame">
-                                <img id="ledger-preview-img" src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=900&q=82" alt="Pré-visualização do tratamento">
-                                <div class="preview-overlay">
-                                    <span id="ledger-preview-num">01</span>
-                                    <span id="ledger-preview-dur">60 min</span>
-                                </div>
-                            </div>
-                            <div class="silk-summary-box">
-                                <div class="summary-top">
-                                    <span data-i18n="summary.selected">A tua seleção</span>
-                                    <strong id="summary-count">1 tratamento</strong>
-                                </div>
-                                <div class="summary-total-row">
-                                    <span data-i18n="summary.total">Total estimado</span>
-                                    <strong class="summary-price" id="summary-total">18.000 Kz</strong>
-                                </div>
-                                <a class="btn btn-velvet btn-block" href="#reservar" data-i18n="summary.cta">Confirmar Reserva →</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="ledger-list" id="treatment-ledger"></div>
-                </div>
+                <div class="ritual-editorial-grid" id="treatment-ledger"></div>
             </div>
         </section>
 
-        <!-- ACT 03: EDITORIAL STATEMENT + ARTISTS SPREAD -->
+        <!-- ACT 03: SOFT-CURTAIN ARTISTS SPREAD -->
         <section class="artists-section" id="especialistas">
             <div class="container">
-                <div class="manifesto-type reveal" data-i18n-html="manifesto.lines">
-                    <span>LUZ NATURAL.</span>
-                    <span class="serif-line">Toque de seda.</span>
-                    <span>CONFIANÇA RADIANTE.</span>
-                </div>
-
                 <div class="section-head reveal">
                     <div>
                         <p class="eyebrow" data-i18n="team.eyebrow">Direção Artística</p>
-                        <h2 data-i18n-html="team.title">Conhece as <em>nossas especialistas.</em></h2>
+                        <h2 data-i18n-html="team.title">As mãos por trás da <em>nossa assinatura.</em></h2>
                     </div>
-                    <p class="head-note" data-i18n="team.lead">Toca na tua artista preferida para a associar imediatamente à tua reserva.</p>
+                    <p class="head-note" data-i18n="team.lead">Toca na tua artista preferida para a associar imediatamente à tua reserva VIP.</p>
                 </div>
 
                 <div class="artists-grid" id="artists-grid"></div>
             </div>
         </section>
 
-        <!-- ACT 04: OVERLAPPING ATELIER LOOKBOOK SPREAD -->
+        <!-- ACT 04: OVERLAPPING ATELIER LOOKBOOK -->
         <section class="atelier-spread-section" id="atelier">
             <div class="container atelier-spread-grid">
                 <div class="spread-visual reveal">
-                    <div class="spread-photo-main" data-parallax="0.06">
-                        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=82" alt="Espaço luminoso do Lumière Estúdio" loading="lazy">
-                    </div>
-                    <div class="spread-photo-inset" data-parallax="-0.05">
-                        <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=800&q=80" alt="Cuidado capilar botânico" loading="lazy">
-                    </div>
+                    <div class="spread-photo-main clip-soft"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=84" alt="Espaço luminoso do Lumière Estúdio" loading="lazy"></div>
+                    <div class="spread-photo-inset" data-soft-parallax="-24"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=800&q=82" alt="Cuidado capilar botânico" loading="lazy"></div>
                 </div>
 
                 <div class="spread-copy reveal">
@@ -272,10 +181,10 @@
             </div>
         </section>
 
-        <!-- ACT 05: FULL-BLEED LE CERCLE VELVET GLASSMORPHISM RESERVATION ATELIER -->
+        <!-- ACT 05: INTIMATE VELVET TWILIGHT RESERVATION ATELIER -->
         <section class="booking-atelier" id="reservar">
             <div class="atelier-bg" aria-hidden="true">
-                <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1400&q=82" alt="" data-parallax="0.05">
+                <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1400&q=82" alt="">
                 <div class="atelier-scrim"></div>
             </div>
 
@@ -338,7 +247,7 @@
 
                     <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
 
-                    <button type="submit" class="btn btn-whatsapp btn-block magnetic">
+                    <button type="submit" class="btn btn-whatsapp btn-block">
                         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.41ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.25c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.04-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
                         <span data-i18n="form.submit">Confirmar Reserva no WhatsApp</span>
                     </button>
@@ -346,6 +255,15 @@
             </div>
         </section>
     </main>
+
+    <!-- Soft Floating Ivory Package Pill (only appears past Hero, hides in #reservar) -->
+    <div class="floating-silk-bar" id="floating-silk-bar" aria-live="polite">
+        <div class="fsb-info">
+            <span id="summary-count">1 tratamento</span>
+            <strong id="summary-total">18.000 Kz</strong>
+        </div>
+        <a class="btn btn-velvet fsb-btn" href="#reservar" data-i18n="summary.cta">Confirmar Pacote →</a>
+    </div>
 
     <footer class="site-footer">
         <div class="container footer-inner">
@@ -355,6 +273,9 @@
     </footer>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+    <script src="script.js" defer></script>
 </body>
 </html>
